@@ -1,3 +1,106 @@
+
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+//pour démarrer un projet react native
+
+npx @react-native-community/cli init test1
+
+pour créer un projet en react native
+
+https://reactnative.dev/docs/set-up-your-environment
+
+
+
+# 1. React Navigation (core)
+npm install @react-navigation/native
+
+# 2. Navigation par Stack (comme `createNativeStackNavigator`)
+npm install @react-navigation/native-stack
+
+# 3. Gesture Handler (obligatoire pour React Navigation)
+npm install react-native-gesture-handler
+
+# 4. Requises par React Navigation (peer dependencies)
+npm install react-native-screens react-native-safe-area-context
+
+# 5 . Requises pour les icones
+npm install react-native-vector-icons
+
+⚠️ Étape supplémentaire pour Android
+Si tu développes pour Android, tu dois lier les polices d'icônes. Vérifie dans android/app/build.gradle que tu as bien :
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
+
+# 6 . Requises pour manipuler les  svg comme des composants reacts avec des formes
+
+npm install react-native-svg
+
+# 7 . Requises pour manipuler les images en format svg
+
+npm install react-native-svg react-native-svg-transformer
+
+Crée ou corrige ton fichier metro.config.js
+avec la configuration du metro (    const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
+const path = require('path');
+
+const defaultConfig = getDefaultConfig(__dirname);
+
+// ⚠️ On retire 'svg' de assetExts et on l’ajoute à sourceExts
+defaultConfig.resolver.assetExts = defaultConfig.resolver.assetExts.filter(ext => ext !== 'svg');
+defaultConfig.resolver.sourceExts = [...defaultConfig.resolver.sourceExts, 'svg'];
+
+const config = {
+  transformer: {
+    babelTransformerPath: require.resolve('react-native-svg-transformer'),
+  },
+};
+
+module.exports = mergeConfig(defaultConfig, config);
+
+
+)
+# 8 . Pour la navigation de la barre de navigation
+
+npm install @react-navigation/native @react-navigation/bottom-tabs
+
+# 9 . Pour importer un fichier ttf
+
+Ce qu’il te reste à faire :
+Place InterVariable.ttf dans ./assets/fonts/
+
+Configure react-native.config.js (si tu n'es pas sur Expo)
+
+
+
+Redémarre ton app (npx react-native run-android ou expo start)
+
+Crée le fichier react-native.config.js à la racine de ton projet.
+
+Ajoute ce contenu :
+
+module.exports = {
+  assets: ['./assets/fonts/'],
+};
+
+pour faire la liaison de cette configuration vous faites 
+
+npx react-native-asset
+
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
@@ -95,3 +198,7 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+
+
+Auteur : Mbabi A Nsi Jérémy co-founder & Head Development Applicatif Digital

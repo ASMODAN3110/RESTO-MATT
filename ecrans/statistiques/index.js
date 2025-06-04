@@ -1,12 +1,21 @@
 import { View, Text } from 'react-native'
 import React from 'react'
+import Mon_Header from '../../composantes/header'
+
 
 const Statistiques = () => {
+  
+  
+  const titre_de_mon_header = "Statistiques" ;
+
   return (
-    <View>
-      <Text>ceci est mon interface qui va afficher les statistiques</Text>
-    </View>
+
+   
+      <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
+    
+
   )
+
 }
 
 export default Statistiques

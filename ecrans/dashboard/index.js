@@ -1,14 +1,19 @@
-import { View, Text , Image} from 'react-native'
 import React from 'react'
-import styles from './style'
+import Mon_Header from '../../composantes/header'
+
+
 
 
 const Dashboard = () => {
+
+  const titre_de_mon_header = "Accueil" ;
+
   return (
-    <View style={styles.header}>
-      <Image source={require('../../assets/jpg/MattLogo.jpg')} style={styles.logo}/>
-      
-    </View>
+
+   
+      <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
+    
+
   )
 }
 

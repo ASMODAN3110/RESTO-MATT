@@ -1,12 +1,19 @@
 import { View, Text } from 'react-native'
 import React from 'react'
+import Mon_Header from '../../composantes/header'
 
 const Page_De_Navigation = () => {
+
+ const titre_de_mon_header = "Options" ;
+
   return (
-    <View>
-      <Text>ceci est ma page dans laquelle l utilisateur pourra retrouver toutes les fonctionnalités hors auquel il peut accéder</Text>
-    </View>
+
+   
+      <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
+    
+
   )
+
 }
 
 export default Page_De_Navigation

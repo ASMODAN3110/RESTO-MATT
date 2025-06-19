@@ -6,13 +6,9 @@ const styles = StyleSheet.create({
 
     HeaderFirstPart : {
 
-
-       
         flexDirection :"row" , 
         alignItems : "center" ,
-        
-        
-       
+      
     } , 
 
     logo : {
@@ -29,7 +25,7 @@ const styles = StyleSheet.create({
       fontFamily : 'Inter Variable Text Thin' ,
       fontWeight : 'bold' , 
       fontSize : width * 0.05,
-      color: '#3B7A57',  // vert basilic foncé
+      color: '#397655',  // vert basilic foncé
 
 
     } ,
@@ -39,6 +35,7 @@ const styles = StyleSheet.create({
         backgroundColor : 'white' ,
         justifyContent : 'space-between' ,
         alignItems : 'center' ,
+                  
     }
 
   

@@ -1,4 +1,4 @@
-import { View, Text , Image} from 'react-native'
+import { View, Text , Image, TouchableOpacity} from 'react-native'
 import React from 'react'
 import Icon from 'react-native-vector-icons/Ionicons';
 import { Dimensions } from 'react-native';
@@ -15,7 +15,7 @@ const Mon_Header = ({titre_de_mon_header}) => {
   const focused = true; // ou false pour tester
   const size =  width * 0.08 ;
 
-  const color = focused ? '#3B7A57' : 'gray'; // vert basilic ou gris
+  const color = focused ? 'gray' : '#3B7A57'; // vert basilic ou gris
 
   const iconName = focused ? 'settings' : 'settings-outline';
 
@@ -34,7 +34,11 @@ const Mon_Header = ({titre_de_mon_header}) => {
         
             <View>
                 {/* Ici l’icône avec nom, taille et couleur */}
-            <Ionicons  name={iconName} size={size} color={color} />
+
+            <TouchableOpacity>
+               <Ionicons  name={iconName} size={size} color={color} />
+            </TouchableOpacity>
+            
             
             </View>
 

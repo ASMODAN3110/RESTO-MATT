@@ -5,6 +5,14 @@ import { Dimensions, StyleSheet } from "react-native";
  
  const styles = StyleSheet.create({
 
+   Container_Cadre : {
+
+     flexDirection : "row" ,
+     flexWrap : "wrap" ,
+     justifyContent : "space-around" ,
+     
+   } , 
+
    
    Cadre : {
         
@@ -18,7 +26,7 @@ import { Dimensions, StyleSheet } from "react-native";
    Texte :  {
 
       fontWeight : 'bold' , 
-      color: 'gray' , 
+      color: 'gray' ,  
 
   
 

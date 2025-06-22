@@ -14,12 +14,12 @@ const Historiques = ({navigation}) => {
 
   const titre_de_mon_header = "Historiques" ;
 
-  const icone = {
+  const Mon_Tableau_D_Icone = [
 
-    calendrier : <Icon name="calendar-alt" size={24} color="#555" /> ,
-    personne :   <Icon name="user" size={24} color="#555" /> ,
+    <Icon name="calendar-alt" size={24} color="#555" /> ,
+    <Icon name="user" size={24} color="#555" /> ,
 
-  } ; 
+  ] ; 
 
 
 
@@ -29,25 +29,12 @@ const Historiques = ({navigation}) => {
 
       <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
       
-      <Bouton_Icone icone={icone} />
-      <FlatList data={tableau_de_plat}  keyExtractor={item=>item.id}
-     
-        contentContainerStyle={styles.Ma_FlatList}
-
-        renderItem = { ({item})=>{
+      <Bouton_Icone Mon_Tableau_D_Icone = {Mon_Tableau_D_Icone} />
+    
             
-          return <Cadre_Commande_Info Une_Commande_Specifique = {item} navigation={navigation}/>; 
-        
-
-        }
+      <Cadre_Commande_Info tableau_de_plat = {tableau_de_plat} navigation={navigation}/>
 
 
-
-        }
-
-      />
-
-      
     </View>
 
   )

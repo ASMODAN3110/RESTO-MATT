@@ -22,6 +22,10 @@ const styles = StyleSheet.create({
       
     } , 
 
+    Nom : {
+      color : "gray" ,
+    } ,
+
     Image_Plat : {
 
         width : width * 0.3 ,

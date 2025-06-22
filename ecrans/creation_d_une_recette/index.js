@@ -11,9 +11,6 @@ import Ajout_Bouton_Photo from '../../composantes/bouton_d_ajout_photo';
 const Creation_D_Une_Recette = () => {
 
   const titre_de_mon_header = "Recettes" ;
-  
-
-  const [texte,setTexte] = useState(0)
 
   const input_nom_de_ma_recette = {
 
@@ -22,8 +19,6 @@ const Creation_D_Une_Recette = () => {
     marginLeft : "5%" , 
     borderColor : "green" ,
     placeholder : "" ,
-    texte : texte , 
-    setTexte : setTexte , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "gray" ,
     label : "Nom" ,
@@ -37,8 +32,6 @@ const Creation_D_Une_Recette = () => {
     marginLeft : "5%" , 
     borderColor : "green" ,
     placeholder : "" ,
-    texte : texte , 
-    setTexte : setTexte , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "gray" ,
     label : "Type" ,
@@ -52,8 +45,6 @@ const Creation_D_Une_Recette = () => {
     marginLeft : "5%" , 
     borderColor : "green" ,
     placeholder : "" ,
-    texte : texte , 
-    setTexte : setTexte , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "gray" ,
     label : "Temps" ,
@@ -67,8 +58,6 @@ const Creation_D_Une_Recette = () => {
     marginLeft : "5%" , 
     borderColor : "green" ,
     placeholder : "" ,
-    texte : texte , 
-    setTexte : setTexte , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "" ,
     label : "" ,
@@ -82,8 +71,6 @@ const Creation_D_Une_Recette = () => {
     marginLeft : "5%" , 
     borderColor : "green" ,
     placeholder : "" ,
-    texte : texte , 
-    setTexte : setTexte , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "" ,
     label : "" ,
@@ -107,8 +94,6 @@ const Creation_D_Une_Recette = () => {
     marginLeft : "5%" , 
     borderColor : "green" ,
     placeholder : "1." ,
-    texte : texte , 
-    setTexte : setTexte , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "gray" ,
     label : "Instructions" ,

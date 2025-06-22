@@ -18,7 +18,7 @@ const Etat_D_Un_Plat = ({Mon_Tableau_de_plat}) => {
             </View>
 
             <View style = {styles.Container_Du_Nom}>
-                <Text>{Mon_plat.nom}</Text>
+                <Text style = {styles.Nom}>{Mon_plat.nom}</Text>
             </View>
 
             <View style = {styles.Container_Du_Switch}>

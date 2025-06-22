@@ -9,7 +9,8 @@ const styles = StyleSheet.create({
    Container_Cadre : {
 
     flexDirection : 'row' , 
-    marginBottom :  height  * 0.02 ,
+    flexWrap : "wrap" ,
+   
       
 
    } ,
@@ -22,7 +23,8 @@ const styles = StyleSheet.create({
      borderRadius: height  * 0.02, // (Optionnel) coins arrondis pour l’esthétique
      justifyContent : "space-between" , 
      marginLeft : width * 0.2/3 ,
-
+     marginBottom :  height  * 0.02 ,
+ 
    } , 
 
    Container_Titre : {

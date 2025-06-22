@@ -8,6 +8,7 @@ const styles = StyleSheet.create({
     Ma_Page : {
 
       backgroundColor : 'white' ,
+      flex : 1 ,
     
     } ,
 

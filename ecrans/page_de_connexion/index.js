@@ -8,8 +8,6 @@ import { ScrollView } from 'react-native-gesture-handler'
 
 const Page_De_Connexion = () => {
 
-  const [texte_nom_du_restaurant,setTexte_nom_du_restaurant] = useState('')
-
   const input_nom_du_restaurant = {
 
     marginTop : "1%" ,
@@ -17,15 +15,11 @@ const Page_De_Connexion = () => {
     marginLeft : "" , 
     borderColor : "green" ,
     placeholder : "Restaurant" ,
-    texte : texte_nom_du_restaurant , 
-    setTexte : setTexte_nom_du_restaurant , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "" ,
     label : "" ,
 
   }
-
-  const [texte_mot_de_passe,setTexte_mot_de_passe] = useState('')
 
   const input_mot_de_passe = {
 
@@ -34,8 +28,6 @@ const Page_De_Connexion = () => {
     marginLeft : "" , 
     borderColor : "green" ,
     placeholder : "#############" ,
-    texte : texte_mot_de_passe , 
-    setTexte : setTexte_mot_de_passe , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "" ,
     label : "" ,
@@ -65,11 +57,6 @@ const Page_De_Connexion = () => {
 
           </View>
 
-          <View style = {styles.Container_Titre_De_La_Page}>
-
-            <Text style = {styles.Titre_De_La_Page}> CONNEXION </Text> 
-
-          </View>
 
           <View style = {styles.Container_Des_Labels}>
 

@@ -5,25 +5,22 @@ const {width,height} = Dimensions.get('window')
 
 const styles = StyleSheet.create({
 
+    Container_Du_Cadre : {
 
+        flexDirection : "row" ,
+        flexWrap : "wrap" ,
+
+    } , 
+    
     Cadre : {
 
         marginTop : height * 0.05 ,
-        backgroundColor : 'white' , 
         width : width * 0.9 ,
         height :  width * 0.3 ,
         marginLeft : width * 0.1/2 , 
-        
         flexDirection : 'row' , 
       
-        
-       
-        
-
-
-
     } , 
-
 
     Container_Photo : {
 
@@ -63,8 +60,6 @@ const styles = StyleSheet.create({
         marginTop : width * 0.025 ,
         marginLeft : width * 0.025 ,
       
-    
-        
     } , 
 
     Titre_De_La_Commande : {
@@ -72,14 +67,11 @@ const styles = StyleSheet.create({
         fontWeight : 'bold' ,
         color : '#397655' , 
        
-
-
     } , 
 
     Nom_Du_Client : {
 
         color : 'gray' ,
-
 
     } , 
 
@@ -95,11 +87,9 @@ const styles = StyleSheet.create({
 
 
     Etat_Commande : {
-
-       
+    
         color : '#14532D' ,
         
-
     } , 
 
 

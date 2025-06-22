@@ -8,6 +8,7 @@ import { Dimensions, StyleSheet } from "react-native";
 
   Ma_Page : {
 
+    flex : 1 ,
     backgroundColor : 'white' ,
     
   } ,
@@ -24,9 +25,8 @@ import { Dimensions, StyleSheet } from "react-native";
    
   Navigation_Rapide : {
 
-     flexDirection : 'row'  ,
-     justifyContent : "space-around" , 
-     marginTop : height * 0.02 , 
+    
+     marginTop : height * 0.02 ,  
      marginBottom : height * 0.02
 
 

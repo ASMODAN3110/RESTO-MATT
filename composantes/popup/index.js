@@ -34,7 +34,7 @@ const Mon_PoPup = ({visible , setVisible ,titre , contenu , texte_de_fermeture }
         
 
         </Modal>
-
+ 
     </View>
   )
 }

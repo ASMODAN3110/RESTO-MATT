@@ -16,6 +16,7 @@ import Page_De_Navigation from '../page_de_navigation';
 
 
 
+
 const Barre_De_Navigation = () => {
 
   
@@ -84,6 +85,7 @@ const Tab = createBottomTabNavigator();
           options={{ tabBarLabel: 'Stats' }}
         />
 
+        
       </Tab.Navigator>
     
   

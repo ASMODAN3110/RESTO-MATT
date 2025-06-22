@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
     Container_Logo : {
 
         flexDirection : "column" ,
-        marginTop : "10%" ,
+        marginTop : "5%" ,
         alignItems : "center" , 
 
     } ,
@@ -28,24 +28,12 @@ const styles = StyleSheet.create({
 
     } , 
 
-    Container_Titre_De_La_Page : {
-
-       flexDirection : "row" , 
-       justifyContent : "center" , 
-       marginTop : "10%" , 
-
-    } , 
-
-    Titre_De_La_Page : {
-
-       fontWeight : "bold" ,
-       color : "gray" ,
-
-    } , 
+   
 
     Container_Des_Labels : {
 
         marginLeft : "10%" ,
+        marginTop : "20%" ,
 
     } , 
 
@@ -66,7 +54,7 @@ const styles = StyleSheet.create({
 
     Forget_Password : {
 
-       color : "gray" , 
+       color : "green" , 
 
     } ,
 

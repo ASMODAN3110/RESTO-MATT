@@ -12,8 +12,7 @@ const Menu = () => {
  
   const titre_de_mon_header = "Menu" ;
 
-  const [texte,setTexte] = useState(0)
-
+ 
   const input_recherche_de_plat = {
 
     marginTop : "" ,
@@ -21,8 +20,6 @@ const Menu = () => {
     marginLeft : "1%" , 
     borderColor : "green" ,
     placeholder : "Rechercher" ,
-    texte : texte , 
-    setTexte : setTexte , 
     couleur_du_texte : "gray" , 
     couleur_du_label : "" ,
     label : "" ,

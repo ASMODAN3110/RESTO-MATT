@@ -8,8 +8,11 @@ import Titre_D_Un_Header from '../../composantes/titre_d_un_header';
 
 const Details_D_une_Commande = ({navigation,route}) => {
  
-  const Une_Commande_Specifique = route.params.Une_Commande_Specifique
+  const Une_Commande_Specifique = route.params.ma_commande
+  const Tableau_image_des_caracteristiques = route.params.image_des_caracteristiques
+  const Tableau_titre_des_caracteristiques = route.params.titre_des_caracteristiques
 
+ 
   const [visible,setVisible] = useState(false)
   const Texte_De_Fermeture = "Ok" 
   const mon_code_de_couleur = '#397655' 
@@ -24,7 +27,7 @@ const Details_D_une_Commande = ({navigation,route}) => {
 
 
       <ScrollView contentContainerStyle={styles.Ma_Scrolliview}>
-         <Bouton_Pour_PoPup Une_Commande_Specifique = {Une_Commande_Specifique} Texte_De_Fermeture = {Texte_De_Fermeture} />
+         <Bouton_Pour_PoPup Une_Commande_Specifique = {Une_Commande_Specifique} Tableau_image_des_caracteristiques = {Tableau_image_des_caracteristiques} Tableau_titre_des_caracteristiques = {Tableau_titre_des_caracteristiques} Texte_De_Fermeture = {Texte_De_Fermeture} />
       </ScrollView>
 
       

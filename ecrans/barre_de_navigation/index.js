@@ -7,6 +7,7 @@ import Commandes_Du_Jour from '../commandes_du_jour';
 import Menu from '../gestion_des_plats';
 import Statistiques from '../statistiques';
 import Page_De_Navigation from '../page_de_navigation';
+import Parametres from '../parametre';
 
 
 
@@ -63,7 +64,7 @@ const Tab = createBottomTabNavigator();
         />
         <Tab.Screen
           name="Commandes_Du_Jour"
-          component={Commandes_Du_Jour}
+          component={Parametres}
           options={{ tabBarLabel: 'Commande' }}
         />
 

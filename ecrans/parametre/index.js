@@ -1,4 +1,4 @@
-import { View, Text , Image , ScrollView } from 'react-native'
+import { View , ScrollView } from 'react-native'
 import React from 'react'
 import Mon_Header from '../../composantes/header';
 import styles from './style';

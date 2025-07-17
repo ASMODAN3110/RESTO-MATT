@@ -1,35 +1,50 @@
-import { View, Text , TouchableOpacity , StyleSheet , Image } from 'react-native'
-import React , {useState} from 'react'
-import Icon from 'react-native-vector-icons/Feather'
-import { launchImageLibrary , launchCamera } from 'react-native-image-picker'
-import styles from './style'
+import { View, Text, TouchableOpacity, Image } from 'react-native' ;
+import React, { useState } from 'react' ;
+import Icon from 'react-native-vector-icons/Feather' ;
+import { launchImageLibrary } from 'react-native-image-picker' ;
+import ImageResizer from '@bam.tech/react-native-image-resizer' ;
+import RNFS from 'react-native-fs' ;
+import styles from './style' ;
 
-const Ajout_Bouton_Photo = () => {
+const Ajout_Bouton_Photo = ({ onImageSelected }) => {
+  const [imageUri, setImageUri] = useState(null) 
 
-    const [imageUri, setImageUri] = useState(null) ;
+  const handleAddPhoto = () => {
+    launchImageLibrary(
+      {
+        mediaType: 'photo',
+        quality: 1,
+      },
+      async (response) => {
+        if (!response.didCancel && !response.errorCode) {
+          try {
+            const originalUri = response.assets[0].uri ;
+            setImageUri(originalUri) ;
 
-    const handleAddPhoto  = () => {
+            // Redimensionner l'image
+            const resizedImage = await ImageResizer.createResizedImage(
+              originalUri,
+              300,
+              300,
+              'JPEG',
+              60
+            );
 
-        launchImageLibrary(
+            // Lire l'image redimensionnée en base64
+            const base64Miniature = await RNFS.readFile(resizedImage.uri, 'base64');
 
-            {
-                mediaType : 'photo' ,
-                quality : 1 ,
-            } ,
-            (response) => {
-
-                if (!response.didCancel && !response.errorCode) {
-                const uri = response.assets[0].uri ;
-                setImageUri(uri) ;
-                }
+            // Remonter la base64 au parent via callback
+            if (onImageSelected) {
+              onImageSelected(base64Miniature);
             }
-    
-        ) ; 
 
-    } ;
-   
-
-  
+          } catch (err) {
+            // gérer l'erreur éventuellement
+          }
+        }
+      }
+    );
+  };
 
   return (
     <TouchableOpacity style={styles.container} onPress={handleAddPhoto}>
@@ -42,7 +57,7 @@ const Ajout_Bouton_Photo = () => {
         </>
       )}
     </TouchableOpacity>
-  )
-}
+  );
+};
 
-export default Ajout_Bouton_Photo
+export default Ajout_Bouton_Photo;

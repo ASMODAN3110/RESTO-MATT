@@ -9,9 +9,12 @@ import Cadre_Informatif from '../../composantes/cadre_informatif';
 
 
 
-const Dashboard = () => {
+const Dashboard = ({route}) => {
 
   const titre_de_mon_header = "Accueil" ;
+
+  const identifiant_du_restaurant = route.params.identifiant_du_restaurant // cette variable me permet d enregistrer l identifiant du restaurant
+  const nom_du_restaurant = route.params.nom_du_restaurant // j enregistre le nom du restaurant
 
   const Mon_Tableau_De_Bouton_Titre = [
 
@@ -123,6 +126,7 @@ const Dashboard = () => {
    
         
       <View style = {styles.Ma_Page}>
+
 
         <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
 

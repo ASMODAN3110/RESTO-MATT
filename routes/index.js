@@ -14,6 +14,7 @@ import Details_D_une_Commande from '../ecrans/details_d_une_commande';
 import Ma_Conversation from '../ecrans/ma_conversation';
 import Page_De_Connexion from '../ecrans/page_de_connexion';
 import Parametres from '../ecrans/parametre';
+import Page_De_Creation_Des_Donnees from '../ecrans/page_de_creation_des_donnees';
 
 const Stack = createNativeStackNavigator();
 
@@ -21,10 +22,11 @@ const Routes = () => {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="Barre_De_Navigation" screenOptions={{headerShown:false}}>
+        <Stack.Navigator initialRouteName="Page_De_Connexion" screenOptions={{headerShown:false}}>
+          <Stack.Screen name="Page_De_Connexion" component={Page_De_Connexion} />
           <Stack.Screen name="Barre_De_Navigation" component={Barre_De_Navigation} />
           <Stack.Screen name="Historiques" component={Historiques} />
-          <Stack.Screen name="Gestion_De_Mood" component={Page_De_Connexion} />
+          <Stack.Screen name="Gestion_De_Mood" component={Page_De_Creation_Des_Donnees} />
           <Stack.Screen name="Creation_De_Mood" component={Creation_De_Mood} />
           <Stack.Screen name="Messagerie" component={Messagerie} />
           <Stack.Screen name="Gestion_Des_Recettes" component={Gestion_Des_Recettes} />

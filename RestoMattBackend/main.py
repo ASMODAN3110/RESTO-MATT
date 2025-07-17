@@ -1,8 +1,25 @@
 from fastapi import FastAPI
 from models import Base
 from connecteur.Connexion_BD import engine
-from routers import restaurants
-
+from routers import connexion
+from routers import creation_de_recette
+from routers import createur_de_donnee
+from routers import recherche_des_restaurants
+from routers import recherche_info_restaurant
+import os
+# Créer automatiquement le dossier s'il n'existe pas
+os.makedirs("images_recettes", exist_ok=True)
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
-app.include_router(restaurants.router)
+app.include_router(connexion.router)
+app.include_router(creation_de_recette.router)
+app.mount("/restaurants", StaticFiles(directory="restaurants"), name="restaurants")
+app.include_router(createur_de_donnee.router)
+app.include_router(recherche_des_restaurants.router)
+app.include_router(recherche_info_restaurant.router)
+
+
+
+
+

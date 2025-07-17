@@ -14,3 +14,4 @@ class messagerie(Base):
     id = Column(Integer,primary_key=True,index=True)
     id_du_restaurant = Column(Integer,index=True)
     id_de_l_utilisateur = Column(Integer,index=True)
+    conversation = Column(String,index=True)

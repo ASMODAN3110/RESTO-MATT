@@ -29,7 +29,17 @@ const Creation_D_Une_Recette = ({navigation}) => {
     message_du_serveur ,
     CreerMaRecette ,
     ws_createur_de_recette,
-    setImageBase64,    // On récupère le setter de l'image
+    setImageBase64,   
+    input_nom_de_ma_recette , 
+    input_type_de_ma_recette ,
+    input_temps_de_preparation ,
+    Liste_D_Ingredients , 
+    Liste_D_Instructions ,
+    setListe_D_Ingredients ,
+    setListe_D_Instructions ,
+    texte_de_l_image ,
+    texte_des_ingredients ,
+    texte_des_etapes ,
 
   } = Controlleur_Creation_Recette({navigation})
 
@@ -48,44 +58,7 @@ const Creation_D_Une_Recette = ({navigation}) => {
   const [Suggestions, setSuggestions] = useState([]) //cette ligne va me permettre d avoir des suggestions
   const [Detecteur_De_Frappe, setDetecteurDeFrappe] = useState(false) // ceci me permet de savoir lorsque l utilisateur commence par taper quelque chose
 
-  const input_nom_de_ma_recette = {
-
-    marginTop : "" ,
-    maxWidth : "90%" ,
-    marginLeft : "5%" , 
-    borderColor : "green" ,
-    placeholder : "" ,
-    couleur_du_texte : "gray" , 
-    couleur_du_label : "gray" ,
-    label : "Nom" ,
-
-  }
-
-  const input_type_de_ma_recette = {
-
-    marginTop : "5%" ,
-    maxWidth : "100%" ,
-    marginLeft : "5%" , 
-    borderColor : "green" ,
-    placeholder : "" ,
-    couleur_du_texte : "gray" , 
-    couleur_du_label : "gray" ,
-    label : "Catégorie" , 
-
-  }
-
-  const input_temps_de_preparation = {
-
-    marginTop : "5%" ,
-    maxWidth : "100%" ,
-    marginLeft : "5%" , 
-    borderColor : "green" ,
-    placeholder : "" ,
-    couleur_du_texte : "gray" , 
-    couleur_du_label : "gray" ,
-    label : "Temps (en min)" ,
-
-  }
+  
 
   const bouton_ajout_ingredient = {
 
@@ -125,38 +98,6 @@ const Creation_D_Une_Recette = ({navigation}) => {
     texte : "Enregistrer" ,
 
   }
-
-  const [Liste_D_Ingredients, setListe_D_Ingredients] = useState([
-    {
-      marginTop: "1%",
-      maxWidth: "40%",
-      marginLeft: "5%",
-      borderColor: "green",
-      placeholder: "",
-      couleur_du_texte: "gray",
-      couleur_du_label: "",
-      label: "",
-    },
-  ]);
-
-  const [Liste_D_Instructions , setListe_D_Instructions] = useState([
-
-    {
-
-      marginTop : "1" ,
-      maxWidth : "90%" ,
-      marginLeft : "5%" , 
-      borderColor : "green" ,
-      placeholder : "" ,
-      couleur_du_texte : "gray" , 
-      couleur_du_label : "gray" ,
-      label : "" ,
-     
-    
- 
-    } ,
-
-  ])
 
   const Ajoute_Une_Instruction = useCallback(() =>{
 
@@ -284,13 +225,14 @@ const Creation_D_Une_Recette = ({navigation}) => {
               <View>
 
                  <Ajout_Bouton_Photo onImageSelected={setImageBase64} />
+                 <Text style = { [ {color : texte_de_l_image.couleur}]}>{texte_de_l_image.texte}</Text> 
 
               </View>
 
             </View>
 
 
-            <Text style = {styles.Titre_Ingredient}>Ingrédients</Text>
+            <Text style = {[styles.Titre_Ingredient , { color : texte_des_ingredients.couleur} ] }>{texte_des_ingredients.texte}</Text>
              {Liste_D_Ingredients.map((mon_input_d_ingredient,index_input_ingredient)=>(
 
                 <Mon_Input key = {index_input_ingredient} mon_input={mon_input_d_ingredient}  value={ingredients_de_ma_recette[index_input_ingredient]} onChangeText={(text)=>{
@@ -307,7 +249,7 @@ const Creation_D_Une_Recette = ({navigation}) => {
             <Mon_Bouton_Sans_Image mon_bouton = {bouton_ajout_ingredient}  onPress={Ajoute_Un_Ingredient} />
 
              
-            <Text style = {styles.Titre_Ingredient}>Etapes</Text>
+            <Text style = {[styles.Titre_Ingredient , {color : texte_des_etapes.couleur}]}>{texte_des_etapes.texte}</Text>
           
             {Liste_D_Instructions.map((input_instruction,index_input_instruction)=>(
 

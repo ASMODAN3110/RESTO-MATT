@@ -10,12 +10,12 @@ from datetime import date, datetime
 import json
 import asyncio
 import asyncpg
-from typing import Dict
+from typing import Dict , List
 
 router = APIRouter(prefix="/information_du_tableau_de_bord", tags=["information_du_tableau_de_bord"])
 
 # Dictionnaire pour garder une référence aux WebSockets actives par restaurant
-active_websockets: Dict[int, WebSocket] = {}
+active_websockets: Dict[int, List[WebSocket]] = {}
 
 async def listen_to_postgres(stop_event: asyncio.Event):
     # Se connecter à PostgreSQL
@@ -35,6 +35,58 @@ async def listen_to_postgres(stop_event: asyncio.Event):
     finally:
         print("Arrêt du listener PostgreSQL pour cette connexion")
         await conn.close()
+
+async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
+    # Se connecter à PostgreSQL
+    conn = await asyncpg.connect(
+        user = 'postgres' ,
+        password = '-iNVENTEURC1' ,
+        database='MATT_RESEAU_SOCIAL' ,
+        host='10.111.88.191' ,
+        port = 5432
+    )
+
+    print("Listener PostgreSQL activé sur update_acceptation ")
+
+    # s' abonner aux notifications
+    await conn.add_listener('update_acceptation',update_acceptation)
+    try:
+        # Bloquer jusqu à la demande d arret
+        await stop_event.wait()
+
+    finally:
+        print("Arret du listener PostgreSQL pour cette update_acceptation")
+        await conn.close()
+
+async def update_acceptation(conn,pid,channel,payload):
+    print(f"Notification reçue - PID : {pid}, Channel: {channel}")
+    try:
+        data = json.loads(payload) # je récupère les données renvoyés par ma notification et je les convertis en tableau python
+        chaine_d_acceptation = data.get("acceptation") # je récupère la chaine qui contient les différents restaurants qui ont accepté la commande
+        # Séparer par '/' (si c'est le séparateur entre acceptations)
+        entries = chaine_d_acceptation.split("/")
+        liste_de_chaque_acceptation = [e.strip() for e in entries if e.strip()]
+        
+        # Extraire les identifiants de restaurant
+        restaurants_concernes = {
+            int(part.split("|")[0].strip())
+            for part in liste_de_chaque_acceptation
+            if "|" in part and part.split("|")[0].strip().isdigit()
+        }
+        
+        # Extraction de l ID restaurant  1 | 2025-04-12 13:43 / 2 | 2025-04-12 13:45 / 
+        for rest_id in restaurants_concernes :
+
+            for ws in active_websockets.get(rest_id, []):
+                try :
+                    db = AsyncSessionLocal()
+                    stats = await calculer_toutes_les_stats(db, rest_id)
+                    await ws.send_text(json.dumps({"status": "update", **stats}))
+                    await db.close()
+                except : 
+                    pass # gérer les erreurs si ws est déconnectée
+    except Exception as e :
+        print(f"Erreur dans update acceptation : {e}")
 
 
 async def calculer_total_commandes_du_jour(db: AsyncSession, identifiant_du_restaurant: int) -> int:
@@ -338,25 +390,6 @@ async def calculer_livraisons_total_du_jour_non_prise_en_charge(Nbre_Total_De_Li
 
     return total_de_commande_livraison_non_prise_en_charge # je retourne le nombre de livraison non prise en charge
 
-
-
-async def calculer_toutes_les_stats(db: AsyncSession , restaurant_id: int) -> dict :
-
-    return {
-        "total_de_commande" : await calculer_total_commandes_du_jour(db,restaurant_id) ,
-        "total_commandes_valider" : await calculer_commandes_validees_du_jour(db,restaurant_id) ,
-        "total_commandes_refuser" : await calculer_commandes_refusees_du_jour(db,restaurant_id),
-        "total_de_commande_en_attente" : await calculer_commandes_en_attentes_du_jour(await calculer_total_commandes_du_jour(db,restaurant_id) , await calculer_commandes_validees_du_jour(db,restaurant_id) , await calculer_commandes_refusees_du_jour(db,restaurant_id)) ,
-        "total_de_livraison" : await calculer_livraisons_total_du_jour(db,restaurant_id),
-        "total_de_commande_livraison_livrer" : await calculer_livraisons_total_du_jour_livrer(db,restaurant_id) ,
-        "total_de_commande_livraison_en_cours" : await calculer_livraisons_total_du_jour_en_cours_de_livraison(db,restaurant_id) ,
-        "total_de_commande_livraison_non_prise_en_charge": await calculer_livraisons_total_du_jour_non_prise_en_charge(
-            await calculer_livraisons_total_du_jour(db, restaurant_id),
-            await calculer_livraisons_total_du_jour_livrer(db, restaurant_id),
-            await calculer_livraisons_total_du_jour_en_cours_de_livraison(db, restaurant_id)
-        )
-    }
-
 async def calculer_toutes_les_stats(db: AsyncSession, restaurant_id: int) -> dict:
     return {
         "total_de_commande": await calculer_total_commandes_du_jour(db, restaurant_id),
@@ -387,15 +420,16 @@ async def verifie_la_notification(conn, pid, channel, payload):
         parties = id_de_commande.split('/')
         restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
         for rest_id in restaurants_concernes:
-            ws = active_websockets.get(rest_id)
-            if ws:
+          
+          for ws in active_websockets.get(rest_id, []):
+            try:
                 db = AsyncSessionLocal()
                 stats = await calculer_toutes_les_stats(db, rest_id)
-                await ws.send_text(json.dumps({
-                    "status": "update",
-                    **stats
-                }))
+                await ws.send_text(json.dumps({"status": "update", **stats}))
                 await db.close()
+            except:
+                pass  # gérer erreurs si ws est déconnectée
+
     except Exception as e:
         print(f"Erreur dans verifie_la_notification: {e}")
 
@@ -405,6 +439,7 @@ async def websocket_recherche_tableau_de_bord(websocket: WebSocket):
     db: AsyncSession = AsyncSessionLocal()
     stop_event = asyncio.Event()
     listener_task = None
+    listener_task_update_acceptation = None
 
     try:
         data = await websocket.receive_text()
@@ -414,7 +449,8 @@ async def websocket_recherche_tableau_de_bord(websocket: WebSocket):
             return
 
         rest_id = int(contenu.get("identifiant_du_restaurant"))
-        active_websockets[rest_id] = websocket
+        
+        active_websockets.setdefault(rest_id,[]).append(websocket)
 
         # Envoi initial des stats
         stats = await calculer_toutes_les_stats(db, rest_id)
@@ -426,6 +462,7 @@ async def websocket_recherche_tableau_de_bord(websocket: WebSocket):
 
         # Démarrer le listener PostgreSQL pour cette connexion
         listener_task = asyncio.create_task(listen_to_postgres(stop_event))
+        listener_task_update_acceptation = asyncio.create_task(listen_acceptation_to_postgres(stop_event))
 
         # Boucle pour garder la connexion ouverte
         while True:
@@ -441,5 +478,11 @@ async def websocket_recherche_tableau_de_bord(websocket: WebSocket):
         stop_event.set()
         if listener_task:
             await listener_task
-        active_websockets.pop(rest_id, None)
+        if  listener_task_update_acceptation :
+            await  listener_task_update_acceptation
+        if rest_id in active_websockets:
+            active_websockets[rest_id].remove(websocket)
+            if not active_websockets[rest_id]:
+                del active_websockets[rest_id]  # nettoyage
+
         await db.close()

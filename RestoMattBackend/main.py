@@ -7,7 +7,7 @@ from routers import createur_de_donnee
 from routers import recherche_des_restaurants
 from routers import recherche_info_restaurant
 from routers import recherche_info_tableau_de_bord
-import asyncio
+
 
 import os
 # Créer automatiquement le dossier s'il n'existe pas

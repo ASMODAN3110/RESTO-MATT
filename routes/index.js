@@ -26,7 +26,7 @@ const Routes = () => {
           <Stack.Screen name="Page_De_Connexion" component={Page_De_Connexion} />
           <Stack.Screen name="Barre_De_Navigation" component={Barre_De_Navigation} />
           <Stack.Screen name="Historiques" component={Historiques} />
-          <Stack.Screen name="Gestion_De_Mood" component={Page_De_Creation_Des_Donnees} />
+          <Stack.Screen name="Gestion_De_Mood" component={Gestion_De_Mood} />
           <Stack.Screen name="Creation_De_Mood" component={Creation_De_Mood} />
           <Stack.Screen name="Messagerie" component={Messagerie} />
           <Stack.Screen name="Gestion_Des_Recettes" component={Gestion_Des_Recettes} />

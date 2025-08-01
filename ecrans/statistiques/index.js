@@ -3,7 +3,7 @@ import React from 'react'
 import Mon_Header from '../../composantes/header'
 
 
-const Statistiques = () => {
+const Statistiques = ({navigation}) => {
   
   
   const titre_de_mon_header = "Statistiques" ;
@@ -11,7 +11,7 @@ const Statistiques = () => {
   return (
 
    
-      <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
+      <Mon_Header titre_de_mon_header = {titre_de_mon_header} navigation={navigation}/>
     
 
   )

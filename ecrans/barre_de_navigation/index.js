@@ -64,7 +64,7 @@ const Tab = createBottomTabNavigator();
         />
         <Tab.Screen
           name="Commandes_Du_Jour"
-          component={Parametres}
+          component={Commandes_Du_Jour}
           options={{ tabBarLabel: 'Commande' }}
         />
 

@@ -8,7 +8,7 @@ import Mon_Input from '../../composantes/input';
 
 
 
-const Menu = () => {
+const Menu = ({navigation}) => {
  
   const titre_de_mon_header = "Menu" ;
 
@@ -30,7 +30,7 @@ const Menu = () => {
 
       <View style = {styles.Ma_Page}>
 
-          <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
+          <Mon_Header titre_de_mon_header = {titre_de_mon_header} navigation={navigation}/>
           <Mon_Input mon_input={input_recherche_de_plat}/>
 
           <ScrollView contentContainerStyle={styles.Ma_Scrolliview}>

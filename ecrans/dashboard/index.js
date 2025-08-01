@@ -41,6 +41,7 @@ const Dashboard = ({route,navigation}) => {
 
       lien : require('../../assets/jpg/recette.jpg') ,
       titre : 'Recette'  ,
+      lien_de_ma_page : 'Gestion_Des_Recettes' ,
 
     } ,
 
@@ -48,6 +49,7 @@ const Dashboard = ({route,navigation}) => {
 
       lien : require('../../assets/jpg/mood.jpg') ,
       titre : 'Mood'  ,
+      lien_de_ma_page : 'Gestion_De_Mood' ,
 
     } ,
 
@@ -55,6 +57,7 @@ const Dashboard = ({route,navigation}) => {
 
       lien : require('../../assets/jpg/historique.jpg') ,
       titre : 'Historique'  ,
+      lien_de_ma_page : 'Historiques' ,
 
     } ,
 
@@ -147,13 +150,13 @@ const Dashboard = ({route,navigation}) => {
       <View style = {styles.Ma_Page}>
 
 
-        <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
-
+        <Mon_Header titre_de_mon_header = {titre_de_mon_header} navigation={navigation}/>
+ 
         <ScrollView contentContainerStyle={styles.Ma_Scrolliview} >
 
           <View style = {styles.Navigation_Rapide}>
 
-            <Bouton_Photo_Titre Mon_Tableau_De_Bouton_Titre = {Mon_Tableau_De_Bouton_Titre} />
+            <Bouton_Photo_Titre Mon_Tableau_De_Bouton_Titre = {Mon_Tableau_De_Bouton_Titre} navigation={navigation} />
 
           </View>
 

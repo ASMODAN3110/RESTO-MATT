@@ -203,7 +203,7 @@ const Creation_D_Une_Recette = ({navigation}) => {
   return (
     <View style = {styles.Ma_Page}>
 
-      <Mon_Header titre_de_mon_header = {titre_de_mon_header} />
+      <Mon_Header titre_de_mon_header = {titre_de_mon_header}  navigation={navigation}/>
 
       <ScrollView>
 

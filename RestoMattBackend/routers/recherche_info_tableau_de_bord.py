@@ -58,6 +58,153 @@ async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
         print("Arret du listener PostgreSQL pour cette update_acceptation")
         await conn.close()
 
+async def listen_annulation_to_postgres(stop_event: asyncio.Event):
+    # se connecter à PostgreSQL
+    conn = await asyncpg.connect(
+        user = 'postgres' ,
+        password = '-iNVENTEURC1' ,
+        database  = 'MATT_RESEAU_SOCIAL' ,
+        host = '10.111.88.191' ,
+        port = 5432
+    )
+
+    print("Listener PostgreSQL activé sur update_annulation")
+
+    # s abonner aux notifications
+    await conn.add_listener('update_annulation',update_annulation)
+    try:
+        # Bloquer jusqu à la demande d arret
+        await stop_event.wait()
+    finally:
+        print("Arret du listener pour cette update_annulation")
+        await conn.close()
+
+async def listen_livraison_to_postgres(stop_event: asyncio.Event):
+    # se connecter à PostgreSQL
+    conn = await asyncpg.connect(
+        user = 'postgres' ,
+        password = '-iNVENTEURC1' ,
+        database  = 'MATT_RESEAU_SOCIAL' ,
+        host = '10.111.88.191' ,
+        port = 5432
+    )
+
+    print("Listener PostgreSQL activé sur l émission d une livraison")
+
+
+    # s abonner aux notifications
+    await conn.add_listener('nouvelle_livraison',emission_livraison)
+    try:
+        # Bloquer jusqu à la demande d arret
+        await stop_event.wait()
+    finally:
+        print("Arret du listener pour l émission d une livraison")
+        await conn.close()
+
+async def listen_livraison_date_de_livraison_to_postgres(stop_event: asyncio.Event):
+    # se connecter à PostgreSQL
+    conn = await asyncpg.connect(
+        user = 'postgres' ,
+        password = '-iNVENTEURC1' ,
+        database  = 'MATT_RESEAU_SOCIAL' ,
+        host = '10.111.88.191' ,
+        port = 5432
+    )
+
+    print("Listener PostgreSQL activé sur les dates de livraison")
+
+
+    # s abonner aux notifications
+    await conn.add_listener('update_date_de_livraison',emission_livraison)
+    try:
+        # Bloquer jusqu à la demande d arret
+        await stop_event.wait()
+    finally:
+        print("Arret du listener pour les dates de livraison")
+        await conn.close()
+
+
+async def listen_livraison_date_de_recuperation_de_la_commande_au_restau_to_postgres(stop_event: asyncio.Event):
+    # se connecter à PostgreSQL
+    conn = await asyncpg.connect(
+        user = 'postgres' ,
+        password = '-iNVENTEURC1' ,
+        database  = 'MATT_RESEAU_SOCIAL' ,
+        host = '10.111.88.191' ,
+        port = 5432
+    )
+
+    print("Listener PostgreSQL activé sur les dates de récuperation de la commande au restaurant")
+
+
+    # s abonner aux notifications
+    await conn.add_listener('update_date_de_recuperation_de_la_commande_au_restau',emission_livraison)
+    try:
+        # Bloquer jusqu à la demande d arret
+        await stop_event.wait()
+    finally:
+        print("Arret du listener pour les dates de récuperation de la commande au restaurant")
+        await conn.close()
+
+
+
+
+async def emission_livraison(conn,pid,channel,payload):
+    print(f"Notification reçue - PID : {pid}, Channel: {channel}")
+    try:
+        data = json.loads(payload) # je récupère les données renvoyés par ma notification et je les convertis en tableau python
+        id_de_la_redistribution = data.get("id_de_la_redistribution") # je récupère la chaine qui contient les différents restaurants qui ont accepté la commande
+        # Séparer par '/' (si c'est le séparateur entre acceptations)
+      
+        # Extraire les identifiants de restaurant
+        rest_id = id_de_la_redistribution[-1] 
+        # ensuite vu que j ai extrait un caractère d une chaine je le convertis en entier
+        rest_id = int(rest_id)
+        
+        for ws in active_websockets.get(rest_id, []):
+            try :
+                db = AsyncSessionLocal()
+                stats = await calculer_toutes_les_stats(db, rest_id)
+                await ws.send_text(json.dumps({"status": "update", **stats}))
+                await db.close()
+            except : 
+                pass # gérer les erreurs si ws est déconnectée
+    except Exception as e :
+        print(f"Erreur dans l émission d une livraison : {e}")
+
+
+
+async def update_annulation(conn,pid,channel,payload):
+    print(f"Notification reçue - PID : {pid}, Channel: {channel}")
+    try:
+        data = json.loads(payload) # je récupère les données renvoyés par ma notification et je les convertis en tableau python
+        chaine_d_annulation = data.get("annulation") # je récupère la chaine qui contient les différents restaurants qui ont accepté la commande
+        # Séparer par '/' (si c'est le séparateur entre acceptations)
+        entries = chaine_d_annulation.split("/")
+        liste_de_chaque_annulation = [e.strip() for e in entries if e.strip()]
+        
+        # Extraire les identifiants de restaurant
+        restaurants_concernes = {
+            int(part.split("|")[0].strip())
+            for part in liste_de_chaque_annulation
+            if "|" in part and part.split("|")[0].strip().isdigit()
+        }
+
+        # Extraction de l ID restaurant  1 | 2025-04-12 13:43 / 2 | 2025-04-12 13:45 / 
+        for rest_id in restaurants_concernes :
+
+            for ws in active_websockets.get(rest_id, []):
+                try :
+                    db = AsyncSessionLocal()
+                    stats = await calculer_toutes_les_stats(db, rest_id)
+                    await ws.send_text(json.dumps({"status": "update", **stats}))
+                    await db.close()
+                except : 
+                    pass # gérer les erreurs si ws est déconnectée
+    except Exception as e :
+        print(f"Erreur dans update annulation : {e}")
+
+
 async def update_acceptation(conn,pid,channel,payload):
     print(f"Notification reçue - PID : {pid}, Channel: {channel}")
     try:
@@ -73,7 +220,7 @@ async def update_acceptation(conn,pid,channel,payload):
             for part in liste_de_chaque_acceptation
             if "|" in part and part.split("|")[0].strip().isdigit()
         }
-        
+
         # Extraction de l ID restaurant  1 | 2025-04-12 13:43 / 2 | 2025-04-12 13:45 / 
         for rest_id in restaurants_concernes :
 
@@ -87,6 +234,7 @@ async def update_acceptation(conn,pid,channel,payload):
                     pass # gérer les erreurs si ws est déconnectée
     except Exception as e :
         print(f"Erreur dans update acceptation : {e}")
+
 
 
 async def calculer_total_commandes_du_jour(db: AsyncSession, identifiant_du_restaurant: int) -> int:
@@ -440,6 +588,10 @@ async def websocket_recherche_tableau_de_bord(websocket: WebSocket):
     stop_event = asyncio.Event()
     listener_task = None
     listener_task_update_acceptation = None
+    listener_task_update_annulation = None
+    listener_task_emission_livraison = None
+    listener_task_livraison_date_de_livraison = None
+    listener_task_date_de_recuperation_de_la_commande_au_restau = None
 
     try:
         data = await websocket.receive_text()
@@ -463,6 +615,10 @@ async def websocket_recherche_tableau_de_bord(websocket: WebSocket):
         # Démarrer le listener PostgreSQL pour cette connexion
         listener_task = asyncio.create_task(listen_to_postgres(stop_event))
         listener_task_update_acceptation = asyncio.create_task(listen_acceptation_to_postgres(stop_event))
+        listener_task_update_annulation = asyncio.create_task(listen_annulation_to_postgres(stop_event))
+        listener_task_emission_livraison = asyncio.create_task(listen_livraison_to_postgres(stop_event))
+        listener_task_livraison_date_de_livraison = asyncio.create_task(listen_livraison_date_de_livraison_to_postgres(stop_event))
+        listener_task_date_de_recuperation_de_la_commande_au_restau = asyncio.create_task(listen_livraison_date_de_recuperation_de_la_commande_au_restau_to_postgres(stop_event))
 
         # Boucle pour garder la connexion ouverte
         while True:
@@ -478,8 +634,16 @@ async def websocket_recherche_tableau_de_bord(websocket: WebSocket):
         stop_event.set()
         if listener_task:
             await listener_task
-        if  listener_task_update_acceptation :
-            await  listener_task_update_acceptation
+        if listener_task_update_acceptation :
+            await listener_task_update_acceptation
+        if listener_task_update_annulation :
+            await listener_task_update_annulation
+        if listener_task_emission_livraison :
+            await listener_task_emission_livraison  
+        if listener_task_livraison_date_de_livraison :
+            await listener_task_livraison_date_de_livraison  
+        if listener_task_date_de_recuperation_de_la_commande_au_restau :
+            await listener_task_date_de_recuperation_de_la_commande_au_restau  
         if rest_id in active_websockets:
             active_websockets[rest_id].remove(websocket)
             if not active_websockets[rest_id]:

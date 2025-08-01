@@ -8,7 +8,7 @@ import styles from './style';
 const { width } = Dimensions.get('window');
 
 
-const Mon_Header = ({titre_de_mon_header}) => {
+const Mon_Header = ({titre_de_mon_header,navigation}) => {
 
   
    // Définis ici les variables pour l’icône
@@ -35,7 +35,7 @@ const Mon_Header = ({titre_de_mon_header}) => {
             <View>
                 {/* Ici l’icône avec nom, taille et couleur */}
 
-            <TouchableOpacity>
+            <TouchableOpacity onPress={()=>{navigation.navigate("Parametres")}}>
                <Ionicons  name={iconName} size={size} color={color} />
             </TouchableOpacity>
             

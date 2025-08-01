@@ -27,7 +27,7 @@ const Historiques = ({navigation}) => {
 
     <View style={styles.Ma_Page}>
 
-      <Mon_Header titre_de_mon_header = {titre_de_mon_header}/>
+      <Mon_Header titre_de_mon_header = {titre_de_mon_header} navigation={navigation}/>
       
       <Bouton_Icone Mon_Tableau_D_Icone = {Mon_Tableau_D_Icone} />
     

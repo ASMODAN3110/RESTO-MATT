@@ -64,7 +64,7 @@ const Parametres = ({navigation}) => {
 
     <View style={styles.Ma_Page}>
 
-      <Mon_Header titre_de_mon_header={titre_de_mon_header} />
+      <Mon_Header titre_de_mon_header={titre_de_mon_header} navigation={navigation}/>
 
       <Afficheur_De_Logo Image_Du_Logo={Image_Du_Logo} />
 

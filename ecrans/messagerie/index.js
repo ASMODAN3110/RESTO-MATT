@@ -29,7 +29,7 @@ const Messagerie = ({navigation}) => {
 
     <View style = {styles.Ma_page}>
 
-       <Mon_Header titre_de_mon_header = {titre_de_mon_header} />
+       <Mon_Header titre_de_mon_header = {titre_de_mon_header} navigation={navigation} />
 
        <ScrollView contentContainerStyle = {styles.Ma_ScrollView}>
 

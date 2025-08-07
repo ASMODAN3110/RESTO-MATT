@@ -12,8 +12,7 @@ class livraisons(Base):
 
     id = Column(Integer,primary_key=True,index=True)
     id_du_livreur = Column(Integer,index=True)
-    etat = Column(String,index=True)
     date_de_livraison = Column(String,index=True)
     date_de_recuperation_de_la_commande_au_restau = Column(String,index=True)
     id_de_la_redistribution = Column(String,index=True)
-    recuperer_au_restau = Column(String,index=True)
+   

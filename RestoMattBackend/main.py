@@ -7,6 +7,7 @@ from routers import createur_de_donnee
 from routers import recherche_des_restaurants
 from routers import recherche_info_restaurant
 from routers import recherche_info_tableau_de_bord
+from routers import recherche_de_tableau_de_commande_journaliere
 
 
 import os
@@ -23,6 +24,7 @@ app.include_router(createur_de_donnee.router)
 app.include_router(recherche_des_restaurants.router)
 app.include_router(recherche_info_restaurant.router)
 app.include_router(recherche_info_tableau_de_bord.router)
+app.include_router(recherche_de_tableau_de_commande_journaliere.router)
 
 
 

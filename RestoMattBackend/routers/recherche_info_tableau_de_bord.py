@@ -23,7 +23,7 @@ async def listen_to_postgres(stop_event: asyncio.Event):
         user='postgres',
         password='-iNVENTEURC1',
         database='MATT_RESEAU_SOCIAL',
-        host='10.111.88.191',
+        host='10.98.202.191',
         port=5432
     )
     print("Listener PostgreSQL activé sur 'nouvelle_commande'")
@@ -42,7 +42,7 @@ async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
         user = 'postgres' ,
         password = '-iNVENTEURC1' ,
         database='MATT_RESEAU_SOCIAL' ,
-        host='10.111.88.191' ,
+        host='10.98.202.191' ,
         port = 5432
     )
 
@@ -64,7 +64,7 @@ async def listen_annulation_to_postgres(stop_event: asyncio.Event):
         user = 'postgres' ,
         password = '-iNVENTEURC1' ,
         database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.111.88.191' ,
+        host = '10.98.202.191' ,
         port = 5432
     )
 
@@ -85,7 +85,7 @@ async def listen_livraison_to_postgres(stop_event: asyncio.Event):
         user = 'postgres' ,
         password = '-iNVENTEURC1' ,
         database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.111.88.191' ,
+        host = '10.98.202.191' ,
         port = 5432
     )
 
@@ -107,7 +107,7 @@ async def listen_livraison_date_de_livraison_to_postgres(stop_event: asyncio.Eve
         user = 'postgres' ,
         password = '-iNVENTEURC1' ,
         database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.111.88.191' ,
+        host = '10.98.202.191' ,
         port = 5432
     )
 
@@ -130,7 +130,7 @@ async def listen_livraison_date_de_recuperation_de_la_commande_au_restau_to_post
         user = 'postgres' ,
         password = '-iNVENTEURC1' ,
         database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.111.88.191' ,
+        host = '10.98.202.191' ,
         port = 5432
     )
 

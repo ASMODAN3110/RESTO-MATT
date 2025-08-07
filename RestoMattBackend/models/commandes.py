@@ -2,7 +2,7 @@ import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from sqlalchemy import Column , Integer , String , Float
+from sqlalchemy import Column , Integer , String , Float , Text
 from connecteur.Connexion_BD import Base
 
 
@@ -18,4 +18,4 @@ class commandes (Base):
     localisation = Column(String,index=True)
     acceptation = Column(String,index=True)
     annulation = Column(String,index=True)
-    qr_code = Column(String,index=True)
+    code_de_livraison = Column(Text,index=True)

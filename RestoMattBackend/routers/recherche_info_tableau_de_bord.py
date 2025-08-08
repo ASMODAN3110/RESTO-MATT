@@ -365,7 +365,7 @@ async def calculer_commandes_en_attentes_du_jour(Nbre_Total_De_Commande : int , 
 
     return Nbre_Total_De_Commande_En_Attente # je retourne le nombre total de commande en attente
 
-
+ 
 # maintenant ici occupons nous des livraisons
 
 async def calculer_livraisons_total_du_jour(db: AsyncSession , identifiant_du_restaurant : int) -> int:

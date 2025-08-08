@@ -38,6 +38,50 @@ async def listen_commande_journaliere_to_postgres(stop_event: asyncio.Event):
         print("Arrêt du listener PostgreSQL pour cette connexion pour les commandes journalière")
         await conn.close()
 
+async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
+    # Se connecter à PostgreSQL
+    conn = await asyncpg.connect(
+        user = 'postgres' ,
+        password = '-iNVENTEURC1' ,
+        database='MATT_RESEAU_SOCIAL' ,
+        host='10.98.202.191' ,
+        port = 5432
+    )
+
+    print("Listener PostgreSQL activé sur update_acceptation  pour les commandes journalière")
+
+    # s' abonner aux notifications
+    await conn.add_listener('update_acceptation', update_commande_tableau_de_commande_journaliere)
+    try:
+        # Bloquer jusqu à la demande d arret
+        await stop_event.wait()
+
+    finally:
+        print("Arret du listener PostgreSQL pour cette update_acceptation pour les commandes journalière")
+        await conn.close()
+
+async def listen_annulation_to_postgres(stop_event: asyncio.Event):
+    # se connecter à PostgreSQL
+    conn = await asyncpg.connect(
+        user = 'postgres' ,
+        password = '-iNVENTEURC1' ,
+        database  = 'MATT_RESEAU_SOCIAL' ,
+        host = '10.98.202.191' ,
+        port = 5432
+    )
+
+    print("Listener PostgreSQL activé sur update_annulation pour les commandes journalières")
+
+    # s abonner aux notifications
+    await conn.add_listener('update_annulation',update_commande_tableau_de_commande_journaliere)
+    try:
+        # Bloquer jusqu à la demande d arret
+        await stop_event.wait()
+    finally:
+        print("Arret du listener pour cette update_annulation pour les commandes journalières")
+        await conn.close()
+
+
 async def update_commande_tableau_de_commande_journaliere(conn, pid, channel, payload):
     print(f"Notification reçue - PID: {pid}, Channel: {channel}")
     try:
@@ -178,7 +222,8 @@ async def trouve_les_commandes_journaliere(
                 'nom_du_client': nom_du_client,
                 'etat_de_la_commande': etat_de_la_commande,
                 'mot_de_passe': mon_code_de_livraison,
-                'liste_des_plats': liste_info_des_plats
+                'liste_des_plats': liste_info_des_plats , 
+                'identifiant_de_la_commande' : commande.id ,
             })
     return Mon_Tableau_De_Commande_Journaliere
 
@@ -190,6 +235,9 @@ async def websocket_recherche_tableau_de_commande_journaliere(websocket: WebSock
     db: AsyncSession = AsyncSessionLocal()
     stop_event = asyncio.Event()
     listener_task_commande_journaliere = None
+    listener_task_update_acceptation_commande_journaliere = None
+    listener_task_update_annulation_commande_journaliere = None
+
 
     try:
         data = await websocket.receive_text()
@@ -216,6 +264,14 @@ async def websocket_recherche_tableau_de_commande_journaliere(websocket: WebSock
         listener_task_commande_journaliere = asyncio.create_task(
             listen_commande_journaliere_to_postgres(stop_event)
         )
+
+        listener_task_update_acceptation_commande_journaliere = asyncio.create_task(
+            listen_acceptation_to_postgres(stop_event)
+        )
+
+        listener_task_update_annulation_commande_journaliere  = asyncio.create_task(
+            listen_annulation_to_postgres(stop_event)
+        )
         while True:
             try:
                 await websocket.receive_text()
@@ -228,6 +284,10 @@ async def websocket_recherche_tableau_de_commande_journaliere(websocket: WebSock
         stop_event.set()
         if listener_task_commande_journaliere:
             await listener_task_commande_journaliere
+        if listener_task_update_acceptation_commande_journaliere:
+            await listener_task_update_acceptation_commande_journaliere
+        if listener_task_update_annulation_commande_journaliere:
+            await listener_task_update_annulation_commande_journaliere
         if rest_id is not None and rest_id in active_websockets:
             active_websockets[rest_id].remove(websocket)
             if not active_websockets[rest_id]:

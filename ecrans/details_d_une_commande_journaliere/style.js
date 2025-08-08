@@ -111,7 +111,13 @@ const styles = StyleSheet.create({
     } ,
 
 
+    Aligneur_De_Bouton : {
 
+      flexDirection : "row" ,
+     
+      width: "85%",        // obligatoire
+      alignSelf: "center", //  centrer le tout
+    } ,
 
 
    

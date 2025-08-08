@@ -111,6 +111,7 @@ export const Activeur_De_La_Recherche_Du_Tableau_De_Commande_Journaliere = ({ na
     Le_Message_Du_Serveur ,
     set_Le_Message_Du_Serveur ,
     Mon_Tableau_De_Commande_Journaliere , 
+    set_Mon_Tableau_De_Commande_Journaliere , 
    
   };
 };

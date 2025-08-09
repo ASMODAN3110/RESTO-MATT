@@ -2,6 +2,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from sqlalchemy.ext.asyncio import AsyncSession
 from connecteur.Connexion_BD import AsyncSessionLocal
 from models.commandes import commandes
+from models.livraisons import livraisons
 from sqlalchemy import select, and_
 from datetime import date, datetime
 import json
@@ -28,6 +29,8 @@ async def enregistrement_de_l_etat_de_la_commande(websocket: WebSocket):
 
         rest_id = int(contenu.get('identifiant_du_restaurant'))
         nom_du_restaurant = contenu.get('nom_du_restaurant')
+        id_de_la_redistribution = contenu.get('id_de_la_redistribution')
+
         # Date + heure actuelle
         aujourdhui = datetime.now()
 
@@ -52,7 +55,17 @@ async def enregistrement_de_l_etat_de_la_commande(websocket: WebSocket):
                ma_commande.acceptation = str(rest_id) + " | " + aujourdhui_str + " / "
             else :
                ma_commande.acceptation = ma_commande.acceptation + str(rest_id) + " | " + aujourdhui_str + " / "
+
           await db.commit()
+
+          # lorsqu une commande est accepter ce qui se passe est que je dois le signaler dans la table de livraison pour qu on puisse la livrée
+
+          nouvelle_livraison = livraisons(
+             id_de_la_redistribution = id_de_la_redistribution , # je signale qu il y a une livraison en attente
+          )
+
+          db.add(nouvelle_livraison) # j aujoute ma nouvelle livraison
+          await db.commit() # je commit dans ma base de donnée cette nouvelle livraison
         
         elif etat_de_ma_commande == 'commande_refuser' :
             

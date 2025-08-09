@@ -37,19 +37,13 @@ const Dashboard = ({route,navigation}) => {
 
   const Mon_Tableau_De_Bouton_Titre = [
 
-    {
-
-      lien : require('../../assets/jpg/recette.jpg') ,
-      titre : 'Recette'  ,
-      lien_de_ma_page : 'Gestion_Des_Recettes' ,
-
-    } ,
+    
 
     {
 
-      lien : require('../../assets/jpg/mood.jpg') ,
-      titre : 'Mood'  ,
-      lien_de_ma_page : 'Gestion_De_Mood' ,
+      lien : require('../../assets/jpg/plat.jpg') ,
+      titre : 'Plat'  ,
+      lien_de_ma_page : 'Creation_D_Un_Plat' ,
 
     } ,
 

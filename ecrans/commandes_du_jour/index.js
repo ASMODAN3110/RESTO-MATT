@@ -28,7 +28,7 @@ const Commandes_Du_Jour = ({navigation}) => {
     borderColor: 'green',
     placeholder: 'Commande 2',
     couleur_du_texte: 'gray',
-    couleur_du_label: '',
+    couleur_du_label: '', 
     label: '', 
 
   };

@@ -9,6 +9,7 @@ from routers import recherche_info_restaurant
 from routers import recherche_info_tableau_de_bord
 from routers import recherche_de_tableau_de_commande_journaliere
 from routers import envoi_l_etat_de_la_commande
+from routers import recherche_de_tableau_de_commande
 
 
 import os
@@ -27,6 +28,8 @@ app.include_router(recherche_info_restaurant.router)
 app.include_router(recherche_info_tableau_de_bord.router)
 app.include_router(recherche_de_tableau_de_commande_journaliere.router)
 app.include_router(envoi_l_etat_de_la_commande.router)
+app.include_router(recherche_de_tableau_de_commande.router)
+
 
 
 

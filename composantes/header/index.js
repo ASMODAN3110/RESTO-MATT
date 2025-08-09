@@ -26,7 +26,10 @@ const Mon_Header = ({titre_de_mon_header,navigation}) => {
 
             <View style={styles.HeaderFirstPart}>
 
-            <Image source={require('../../assets/jpg/MattLogo.jpg')} style={styles.logo}/>
+            <TouchableOpacity onPress={()=>  navigation.navigate('Barre_De_Navigation', { screen: 'Plus' })}>
+               <Image source={require('../../assets/jpg/MattLogo.jpg')} style={styles.logo}/>
+            </TouchableOpacity>
+           
             <Text style={styles.titre}>{titre_de_mon_header}</Text>
         
             </View> 

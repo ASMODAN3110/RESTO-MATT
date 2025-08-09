@@ -17,6 +17,7 @@ const  Affiche_Une_Commande = ({navigation,route}) => {
     Le_Message_Du_Serveur ,
     set_Le_Message_Du_Serveur ,
     set_identifiant_de_la_commande ,
+    set_id_de_la_redistribution , 
     bouton_accepter_la_commande ,
     bouton_refuser_la_commande ,
     Accepter_La_Commande , 
@@ -28,6 +29,7 @@ const  Affiche_Une_Commande = ({navigation,route}) => {
   // Déplacer la mise à jour de l'identifiant ici
   useEffect(() => {
     set_identifiant_de_la_commande(Ma_Commande_Journaliere["identifiant_de_la_commande"]);
+    set_id_de_la_redistribution(Ma_Commande_Journaliere["id_de_la_redistribution"])
   }, [Ma_Commande_Journaliere]);
 
   return (

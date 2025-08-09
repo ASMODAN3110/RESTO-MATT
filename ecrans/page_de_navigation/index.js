@@ -12,42 +12,7 @@ const Page_De_Navigation = ({navigation}) => {
   const titre_de_mon_header = "Options" ;
 
   const Mon_Tableau_D_Options = [
-
-    {
-
-      lien_de_ma_page : 'Gestion_De_Mood' ,
-      titre : 'Gérer Les Moods' ,
-      mon_image : require('../../assets/jpg/gestion_de_mood.jpg') ,
-      ma_description : 'Voir les Moments' ,
-    
-    } ,
-
-    {
-
-      lien_de_ma_page : 'Creation_De_Mood' ,
-      titre : 'Créer un Mood' ,
-      mon_image : require('../../assets/jpg/creation_de_mood.jpg') ,
-      ma_description : 'Partager un   Instant' ,
-    
-    } ,
-
-    {
-
-      lien_de_ma_page : 'Gestion_Des_Recettes' ,
-      titre : 'Gérer les Recettes' ,
-      mon_image : require('../../assets/jpg/gestion_des_recettes.jpg') ,
-      ma_description : 'Mes Recettes' ,
-    
-    } ,
-
-    {
-
-      lien_de_ma_page : 'Creation_D_Une_Recette' ,
-      titre : 'Créer les Recettes' ,
-      mon_image : require('../../assets/jpg/creer_une_recette.jpg') ,
-      ma_description : 'Composer une Recette' ,
-
-    } ,
+   
 
     {
 
@@ -102,6 +67,45 @@ const Page_De_Navigation = ({navigation}) => {
       ma_description : 'Organiser mes Plats' ,
 
     } ,*/
+
+    /*
+    {
+
+      lien_de_ma_page : 'Gestion_De_Mood' ,
+      titre : 'Gérer Les Moods' ,
+      mon_image : require('../../assets/jpg/gestion_de_mood.jpg') ,
+      ma_description : 'Voir les Moments' ,
+    
+    } ,
+
+    {
+
+      lien_de_ma_page : 'Creation_De_Mood' ,
+      titre : 'Créer un Mood' ,
+      mon_image : require('../../assets/jpg/creation_de_mood.jpg') ,
+      ma_description : 'Partager un   Instant' ,
+    
+    } ,
+
+    {
+
+      lien_de_ma_page : 'Gestion_Des_Recettes' ,
+      titre : 'Gérer les Recettes' ,
+      mon_image : require('../../assets/jpg/gestion_des_recettes.jpg') ,
+      ma_description : 'Mes Recettes' ,
+    
+    } ,
+
+    {
+
+      lien_de_ma_page : 'Creation_D_Une_Recette' ,
+      titre : 'Créer les Recettes' ,
+      mon_image : require('../../assets/jpg/creer_une_recette.jpg') ,
+      ma_description : 'Composer une Recette' ,
+
+    } , 
+     
+    */
 
   ]
 

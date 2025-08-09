@@ -11,6 +11,7 @@ import json
 import asyncio
 import asyncpg
 from typing import Dict , List
+from .info_bd import connexion_a_ma_bd
 
 router = APIRouter(prefix="/information_du_tableau_de_bord", tags=["information_du_tableau_de_bord"])
 
@@ -19,13 +20,7 @@ active_websockets: Dict[int, List[WebSocket]] = {}
 
 async def listen_to_postgres(stop_event: asyncio.Event):
     # Se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user='postgres',
-        password='-iNVENTEURC1',
-        database='MATT_RESEAU_SOCIAL',
-        host='10.98.202.191',
-        port=5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
     print("Listener PostgreSQL activé sur 'nouvelle_commande'")
     # S'abonner aux notifications
     await conn.add_listener('nouvelle_commande', verifie_la_notification)
@@ -38,13 +33,7 @@ async def listen_to_postgres(stop_event: asyncio.Event):
 
 async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
     # Se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user = 'postgres' ,
-        password = '-iNVENTEURC1' ,
-        database='MATT_RESEAU_SOCIAL' ,
-        host='10.98.202.191' ,
-        port = 5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
 
     print("Listener PostgreSQL activé sur update_acceptation ")
 
@@ -60,13 +49,8 @@ async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
 
 async def listen_annulation_to_postgres(stop_event: asyncio.Event):
     # se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user = 'postgres' ,
-        password = '-iNVENTEURC1' ,
-        database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.98.202.191' ,
-        port = 5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
+
 
     print("Listener PostgreSQL activé sur update_annulation")
 
@@ -81,16 +65,9 @@ async def listen_annulation_to_postgres(stop_event: asyncio.Event):
 
 async def listen_livraison_to_postgres(stop_event: asyncio.Event):
     # se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user = 'postgres' ,
-        password = '-iNVENTEURC1' ,
-        database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.98.202.191' ,
-        port = 5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
 
     print("Listener PostgreSQL activé sur l émission d une livraison")
-
 
     # s abonner aux notifications
     await conn.add_listener('nouvelle_livraison',emission_livraison)
@@ -103,16 +80,9 @@ async def listen_livraison_to_postgres(stop_event: asyncio.Event):
 
 async def listen_livraison_date_de_livraison_to_postgres(stop_event: asyncio.Event):
     # se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user = 'postgres' ,
-        password = '-iNVENTEURC1' ,
-        database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.98.202.191' ,
-        port = 5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
 
     print("Listener PostgreSQL activé sur les dates de livraison")
-
 
     # s abonner aux notifications
     await conn.add_listener('update_date_de_livraison',emission_livraison)
@@ -126,13 +96,7 @@ async def listen_livraison_date_de_livraison_to_postgres(stop_event: asyncio.Eve
 
 async def listen_livraison_date_de_recuperation_de_la_commande_au_restau_to_postgres(stop_event: asyncio.Event):
     # se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user = 'postgres' ,
-        password = '-iNVENTEURC1' ,
-        database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.98.202.191' ,
-        port = 5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
 
     print("Listener PostgreSQL activé sur les dates de récuperation de la commande au restaurant")
 

@@ -73,8 +73,7 @@ export const Activeur_De_La_Recherche_Du_Tableau_De_Commande_Journaliere = ({ na
         if (data.status === 'success' && data.action === 'affichage' ||
       data.status === 'update') {
 
-          const Mon_Tableau_De_Commande_Journaliere_inverser = data.Mon_Tableau_De_Commande_Journaliere.reverse()
-          set_Mon_Tableau_De_Commande_Journaliere(Mon_Tableau_De_Commande_Journaliere_inverser)  // recuperation de mon tableau contenant mes commandes du jour 
+          set_Mon_Tableau_De_Commande_Journaliere(data.Mon_Tableau_De_Commande_Journaliere)  // recuperation de mon tableau contenant mes commandes du jour 
 
           // Set_Tableau_D_Info_Restaurant(data.Info_De_Mon_Restaurant);
           // ici je change la valeur de ma commande journaliere

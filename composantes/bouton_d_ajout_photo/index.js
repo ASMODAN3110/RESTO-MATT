@@ -2,8 +2,6 @@ import { View, Text, TouchableOpacity, Image } from 'react-native';
 import React, { useState } from 'react';
 import Icon from 'react-native-vector-icons/Feather';
 import { launchImageLibrary } from 'react-native-image-picker';
-import ImageResizer from '@bam.tech/react-native-image-resizer';
-import RNFS from 'react-native-fs';
 import styles from './style';
 
 const Ajout_Bouton_Photo = ({ onImageSelected }) => {
@@ -13,40 +11,18 @@ const Ajout_Bouton_Photo = ({ onImageSelected }) => {
     launchImageLibrary(
       {
         mediaType: 'photo',
-        quality: 1,
-        includeBase64: false, // on va lire en base64 après resize
+        includeBase64: false, // pas besoin de base64 ici
       },
-      async (response) => {
+      (response) => {
         if (response.didCancel || response.errorCode) return;
 
-        try {
-          const asset = response.assets[0];
-          const originalUri = asset.uri;
-          const mimeType = asset.type || 'image/jpeg'; // fallback
+        const asset = response.assets[0];
+        const originalUri = asset.uri;
 
-          setImageUri(originalUri);
+        setImageUri(originalUri);
 
-          // 1) Redimensionne l’image
-          const resized = await ImageResizer.createResizedImage(
-            originalUri,
-            300,
-            300,
-            'JPEG',
-            60
-          );
-
-          // 2) Lis la miniature en base64
-          const base64Data = await RNFS.readFile(resized.uri, 'base64');
-
-          // 3) Construit le string complet avec préfixe
-          const fullBase64 = `data:${mimeType};base64,${base64Data}`;
-
-          // 4) Remonte au parent
-          onImageSelected?.(fullBase64);
-
-        } catch (err) {
-          console.error("Erreur image picker / resize :", err);
-        }
+        // On remonte juste l'URI de l'image, pas de modification
+        onImageSelected?.(originalUri);
       }
     );
   };

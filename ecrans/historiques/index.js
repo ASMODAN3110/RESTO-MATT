@@ -1,25 +1,45 @@
-import { View, Text , Image , FlatList, TouchableOpacity} from 'react-native'
-import React from 'react'
-import Mon_Header from '../../composantes/header'
-
+import { View , Image  , Text , ScrollView} from 'react-native'
+import React, { useState } from 'react'
 import styles from './style';
-import Icon from 'react-native-vector-icons/FontAwesome5';
-import Cadre_Commande_Info from '../../composantes/cadre_de_commande_info';
-import Bouton_Icone from '../../composantes/icone_bouton';
-import tableau_de_plat from '../../FakeData/historiques';
-// Ou d'autres packs : MaterialIcons, Feather, etc.
+import Mon_Header from '../../composantes/header';
+import Mon_Input from '../../composantes/input';
+import Cadre_De_Commande_Journaliere from '../../composantes/cadre_de_commande_journaliere';
+import { Activeur_De_La_Recherche_Du_Tableau_De_Commande } from './controlleur';
 
 
-const Historiques = ({navigation}) => {
-
+const Commandes_Du_Jour = ({navigation}) => { 
+    
   const titre_de_mon_header = "Historiques" ;
 
-  const Mon_Tableau_D_Icone = [
+  const {
+    Le_Message_Du_Serveur ,
+    set_Le_Message_Du_Serveur ,
+    Mon_Tableau_De_Commande , 
+    set_Mon_Tableau_De_Commande ,
+   
+  } = Activeur_De_La_Recherche_Du_Tableau_De_Commande({navigation})
 
-    <Icon name="calendar-alt" size={24} color="#555" /> ,
-    <Icon name="user" size={24} color="#555" /> ,
+  const input_recherche_de_la_commande = { 
+    marginTop: '1%',
+    maxWidth: '95 %',
+    marginLeft: '2.5%',
+    borderColor: 'green',
+    placeholder: '2025-09-05',
+    couleur_du_texte: 'gray',
+    couleur_du_label: '',
+    label: '', 
 
-  ] ; 
+  };
+
+  const Mon_Lien = "AfficheUneCommande" // ceci représente mon écran ou j affiche les détails de chaque commande
+
+  const [date_de_la_commande,setDateDeLaCommande] = useState('') // pour un départ je ne met aucun nom de commande
+
+  const filterSuggestions = (texte) => {
+   
+    setDateDeLaCommande(texte) // 
+   
+  }
 
 
 
@@ -27,17 +47,23 @@ const Historiques = ({navigation}) => {
 
     <View style={styles.Ma_Page}>
 
-      <Mon_Header titre_de_mon_header = {titre_de_mon_header} navigation={navigation}/>
-      
-      <Bouton_Icone Mon_Tableau_D_Icone = {Mon_Tableau_D_Icone} />
-    
-            
-      <Cadre_Commande_Info tableau_de_plat = {tableau_de_plat} navigation={navigation}/>
+      <Mon_Header titre_de_mon_header = {titre_de_mon_header}  navigation={navigation}/>
 
+      <Mon_Input mon_input={input_recherche_de_la_commande} value ={date_de_la_commande} onChangeText={filterSuggestions}  />
+
+      <Cadre_De_Commande_Journaliere navigation={navigation} Mon_Lien={Mon_Lien} Mon_Tableau_De_Commande_Journaliere={
+            Mon_Tableau_De_Commande.filter(commande =>
+              commande.date.toLowerCase().includes(date_de_la_commande.toLowerCase())
+            )
+        }
+      />
 
     </View>
-
+    
   )
-}
+  
 
-export default Historiques
+};
+
+
+export default  Commandes_Du_Jour

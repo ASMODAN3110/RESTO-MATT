@@ -27,6 +27,7 @@ export const Activeur_De_L_Envoi_De_L_Etat_De_La_Commande = ({ navigation }) => 
   // maintenant moi je vais déclarer le useState qui va me permettre de garder l identifiant de la commande en cours
 
   const [identifiant_de_la_commande, set_identifiant_de_la_commande] = useState('') // ceci me permet de définir mon idenfiant de la commande qui est actuellement afficher
+  const [id_de_la_redistribution, set_id_de_la_redistribution] = useState('') // ceci me permet de définir mon identiant de la redistribution
 
   const ws_envoi_de_l_etat_de_la_commande = useRef(null);
 
@@ -117,6 +118,8 @@ export const Activeur_De_L_Envoi_De_L_Etat_De_La_Commande = ({ navigation }) => 
             nom_du_restaurant : nom_du_restaurant ,  // le nom du restaurant
             identifiant_de_la_commande : identifiant_de_la_commande , // identifiant de la commande
             etat_de_ma_commande : 'commande_accepter' , // etat de la commande
+            id_de_la_redistribution : id_de_la_redistribution , // la redistribution qui a été refusé
+
 
         };
 
@@ -144,6 +147,7 @@ export const Activeur_De_L_Envoi_De_L_Etat_De_La_Commande = ({ navigation }) => 
             nom_du_restaurant : nom_du_restaurant ,  // le nom du restaurant
             identifiant_de_la_commande : identifiant_de_la_commande , // identifiant de la commande
             etat_de_ma_commande : 'commande_refuser' , // etat de la commande
+            id_de_la_redistribution : id_de_la_redistribution , // la redistribution qui a été refusé
 
         };
 
@@ -167,10 +171,12 @@ export const Activeur_De_L_Envoi_De_L_Etat_De_La_Commande = ({ navigation }) => 
     Le_Message_Du_Serveur ,
     set_Le_Message_Du_Serveur ,
     set_identifiant_de_la_commande ,
+    set_id_de_la_redistribution ,
     bouton_accepter_la_commande ,
     bouton_refuser_la_commande ,
     Accepter_La_Commande , 
     Refuser_La_Commande ,
+   
    
   };
 

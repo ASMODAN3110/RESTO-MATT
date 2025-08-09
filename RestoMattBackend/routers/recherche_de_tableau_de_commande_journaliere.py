@@ -9,27 +9,82 @@ from models.factures import factures
 from models.utilisateurs import utilisateurs
 from models.personnalisation_plat import personnalisation_plat
 from sqlalchemy import select, and_
-from datetime import date, datetime
+from datetime import date, datetime , timezone
 import json
 import asyncio
 import asyncpg
 from typing import Dict, List
 from urllib.parse import quote
+from .info_bd import connexion_a_ma_bd , addresse_ip , port_frontend
 
 router = APIRouter(
     prefix="/information_du_tableau_de_commande_journaliere",
-    tags=["information_du_tableau_de_commande_journaliere"]
+    tags=["information_du_tableau_de_commande_journaliere"] 
 )
 
 # Dictionnaires pour garder références des WS et noms
 active_websockets: Dict[int, List[WebSocket]] = {}
 active_nom_de_restaurant: Dict[int, str] = {}
 
+
+def _parse_date_for_sort(d):
+    """
+    Retourne un objet datetime (naive ou aware) utilisable pour le tri.
+    Si impossible, retourne datetime.min pour forcer la valeur en fin lors du tri décroissant.
+    """
+    if d is None:
+        return datetime.min
+
+    # si c'est déjà un datetime
+    if isinstance(d, datetime):
+        return d
+
+    # si c'est un timestamp numérique
+    if isinstance(d, (int, float)):
+        try:
+            return datetime.fromtimestamp(d, tz=timezone.utc)
+        except Exception:
+            return datetime.min
+
+    # si c'est une string
+    s = str(d).strip()
+    if not s:
+        return datetime.min
+
+    # 1) Essayer le format attendu "YYYY-MM-DD HH:mm" (sans secondes)
+    try:
+        return datetime.strptime(s, "%Y-%m-%d %H:%M")
+    except ValueError:
+        pass
+
+    # 2) Essayer avec secondes si jamais (YYYY-MM-DD HH:mm:ss)
+    try:
+        return datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        pass
+
+    # 3) Essayer parsing ISO (accepte les fuseaux si présents)
+    try:
+        # fromisoformat gère 'YYYY-MM-DDTHH:MM:SS' et avec offset si présent
+        return datetime.fromisoformat(s)
+    except Exception:
+        pass
+
+    # 4) fallback : invalide -> placé en fin
+    return datetime.min
+
+def trier_mon_tableau_par_date_desc(tableau):
+    """
+    Trie en place le tableau (liste de dicts) par clé 'date' décroissante.
+    Retourne la même liste triée pour chainage si nécessaire.
+    """
+    tableau.sort(key=lambda item: _parse_date_for_sort(item.get('date')), reverse=True)
+    return tableau
+
 async def listen_commande_journaliere_to_postgres(stop_event: asyncio.Event):
-    conn = await asyncpg.connect(
-        user='postgres', password='-iNVENTEURC1',
-        database='MATT_RESEAU_SOCIAL', host='10.98.202.191', port=5432
-    )
+
+    conn =  await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
+
     print("Listener PostgreSQL activé sur 'nouvelle_commande' pour les commandes journalière")
     await conn.add_listener('nouvelle_commande', update_commande_tableau_de_commande_journaliere)
     try:
@@ -40,13 +95,8 @@ async def listen_commande_journaliere_to_postgres(stop_event: asyncio.Event):
 
 async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
     # Se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user = 'postgres' ,
-        password = '-iNVENTEURC1' ,
-        database='MATT_RESEAU_SOCIAL' ,
-        host='10.98.202.191' ,
-        port = 5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
+
 
     print("Listener PostgreSQL activé sur update_acceptation  pour les commandes journalière")
 
@@ -62,13 +112,7 @@ async def listen_acceptation_to_postgres(stop_event: asyncio.Event):
 
 async def listen_annulation_to_postgres(stop_event: asyncio.Event):
     # se connecter à PostgreSQL
-    conn = await asyncpg.connect(
-        user = 'postgres' ,
-        password = '-iNVENTEURC1' ,
-        database  = 'MATT_RESEAU_SOCIAL' ,
-        host = '10.98.202.191' ,
-        port = 5432
-    )
+    conn = await connexion_a_ma_bd() # je me connecte a ma bd a pour écouter ma bd
 
     print("Listener PostgreSQL activé sur update_annulation pour les commandes journalières")
 
@@ -129,7 +173,7 @@ async def trouve_les_commandes_journaliere(
                 pass
 
     Mon_Tableau_De_Commande_Journaliere: List[dict] = []
-    base_url = "http://10.98.202.191:8000/restaurants"
+    base_url = f"http://{addresse_ip}:{port_frontend}/restaurants"
 
     for index_de_la_commande, commande in enumerate(commandes_du_restaurant):
         liste_de_sous = commande.id.strip("/").split("/")
@@ -224,7 +268,11 @@ async def trouve_les_commandes_journaliere(
                 'mot_de_passe': mon_code_de_livraison,
                 'liste_des_plats': liste_info_des_plats , 
                 'identifiant_de_la_commande' : commande.id ,
+                'id_de_la_redistribution' : sous_commande ,
+                'date' : commande.date
             })
+    
+    trier_mon_tableau_par_date_desc(Mon_Tableau_De_Commande_Journaliere)   
     return Mon_Tableau_De_Commande_Journaliere
 
 @router.websocket("/recherche")

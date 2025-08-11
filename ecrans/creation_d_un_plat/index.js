@@ -5,48 +5,31 @@ import styles from './style';
 import Mon_Input from '../../composantes/input';
 import Ajout_Bouton_Photo from '../../composantes/bouton_d_ajout_photo';
 import Mon_Bouton_Sans_Image from '../../composantes/bouton_sans_image';
+import { Controlleur_Creation_Plat } from './controlleur';
 
 const Creation_D_Un_Plat = ({navigation}) => {
 
   const titre_de_mon_header = "Créer Ton Plat" ;
 
-  const [imageUri, setImageUri] = useState(null);
+  const {
+  
+    nom_de_mon_plat,
+    setNomDeMonPlat,
+    prix_de_mon_plat,
+    setPrixDeMonPlat,
+    description_de_mon_plat,
+    setDescriptionDeMonPlat,
+    imageBase64,
+    setImageBase64,  // On expose le setter pour l'image aussi
+    message_du_serveur,
+    CreerMonPlat,
+    texte_de_l_image ,
+    input_nom_du_plat ,
+    input_prix_du_plat ,
+    input_description ,
+  
+  } = Controlleur_Creation_Plat({navigation})
 
-  const input_nom_du_plat = {  
-    marginTop: '10%',
-    maxWidth: '95%',
-    marginLeft: '0%',
-    borderColor: 'green',
-    placeholder: 'Poisson Fris',
-    couleur_du_texte: 'gray',
-    couleur_du_label: 'green',
-    label: 'Nom',  
-
-  };
-
-  const input_prix_du_plat = { 
-    marginTop: '10%',
-    maxWidth: '95%',
-    marginLeft: '0%',
-    borderColor: 'green',
-    placeholder: '1500 fcfa',
-    couleur_du_texte: 'gray',
-    couleur_du_label: 'green',
-    label: 'Prix', 
-
-  };
-
-  const input_description = { 
-    marginTop: '10%',
-    maxWidth: '95%',
-    marginLeft: '0%',
-    borderColor: 'green',
-    placeholder: 'ce plat est inspiré des plats sud américain',
-    couleur_du_texte: 'gray',
-    couleur_du_label: 'green',
-    label: 'Description', 
-
-  };
 
   const creer_mon_plat = {
     largeur: '80%',
@@ -55,10 +38,6 @@ const Creation_D_Un_Plat = ({navigation}) => {
     texte: 'Enregistrer',
   };
 
-  const mon_plat = useCallback(()=>{
-
-
-  })
 
   return (
 
@@ -70,21 +49,23 @@ const Creation_D_Un_Plat = ({navigation}) => {
 
         <View style = {styles.Container_Input}>
 
-          <Mon_Input mon_input={input_nom_du_plat} />
-          <Mon_Input mon_input={input_prix_du_plat} />
-          <Mon_Input mon_input={input_description} />
+          <Mon_Input mon_input={input_nom_du_plat} value={nom_de_mon_plat} onChangeText={setNomDeMonPlat} />
+          <Mon_Input mon_input={input_prix_du_plat} value={prix_de_mon_plat} onChangeText={setPrixDeMonPlat} />
+          <Mon_Input mon_input={input_description} value={description_de_mon_plat} onChangeText={setDescriptionDeMonPlat}/>
 
         </View>
 
         <View style={styles.Container_Insereur_D_Image}>
 
-          <Ajout_Bouton_Photo onImageSelected={uri => setImageUri(uri)} />  
+           {/* On envoie le base64 directement au contrôleur */}
+          <Ajout_Bouton_Photo onImageSelected={setImageBase64} />
+          <Text style = { [ {color : texte_de_l_image.couleur}]}>{texte_de_l_image.texte}</Text> 
           
         </View>
 
         <View style = {styles.Container_Bouton}>
 
-          <Mon_Bouton_Sans_Image mon_bouton={creer_mon_plat} onPress={mon_plat} />
+          <Mon_Bouton_Sans_Image mon_bouton={creer_mon_plat} onPress={CreerMonPlat} />
       
         </View>
 

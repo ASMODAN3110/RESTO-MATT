@@ -10,6 +10,8 @@ from routers import recherche_info_tableau_de_bord
 from routers import recherche_de_tableau_de_commande_journaliere
 from routers import envoi_l_etat_de_la_commande
 from routers import recherche_de_tableau_de_commande
+from routers import creation_de_plat
+from routers import recherche_info_statistiques
 
 
 import os
@@ -29,6 +31,10 @@ app.include_router(recherche_info_tableau_de_bord.router)
 app.include_router(recherche_de_tableau_de_commande_journaliere.router)
 app.include_router(envoi_l_etat_de_la_commande.router)
 app.include_router(recherche_de_tableau_de_commande.router)
+app.include_router(creation_de_plat.router)
+app.include_router(recherche_info_statistiques.router)
+
+
 
 
 

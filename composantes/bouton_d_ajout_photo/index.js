@@ -11,18 +11,20 @@ const Ajout_Bouton_Photo = ({ onImageSelected }) => {
     launchImageLibrary(
       {
         mediaType: 'photo',
-        includeBase64: false, // pas besoin de base64 ici
+        includeBase64: true, // On récupère directement le base64
+        quality: 1, // qualité maximale
       },
       (response) => {
         if (response.didCancel || response.errorCode) return;
 
         const asset = response.assets[0];
         const originalUri = asset.uri;
+        const base64Data = asset.base64;
 
         setImageUri(originalUri);
 
-        // On remonte juste l'URI de l'image, pas de modification
-        onImageSelected?.(originalUri);
+        // Envoi direct du base64 au contrôleur
+        onImageSelected?.(`data:${asset.type};base64,${base64Data}`);
       }
     );
   };

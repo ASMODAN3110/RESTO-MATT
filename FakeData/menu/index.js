@@ -83,12 +83,12 @@ const Mon_Tableau_de_plat = [
         texte : "Lun" ,
         couleur_du_texte : "gray" , 
 
-      } ,
+      } , 
 
       lien_jour_de_fermeture : {
 
           texte : "Sam" ,
-          couleur_du_texte : "gray" , 
+          couleur_du_texte : "gray" ,  
 
       } ,
 

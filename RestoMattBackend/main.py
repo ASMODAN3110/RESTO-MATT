@@ -13,6 +13,7 @@ from routers import recherche_de_tableau_de_commande
 from routers import creation_de_plat
 from routers import recherche_info_statistiques
 from routers import recherche_de_tableau_de_plat
+from routers import mise_a_jour_d_un_plat
 
 import os
 # Créer automatiquement le dossier s'il n'existe pas
@@ -34,6 +35,8 @@ app.include_router(recherche_de_tableau_de_commande.router)
 app.include_router(creation_de_plat.router)
 app.include_router(recherche_info_statistiques.router)
 app.include_router(recherche_de_tableau_de_plat.router)
+app.include_router(mise_a_jour_d_un_plat.router)
+
 
 
 

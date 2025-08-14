@@ -132,7 +132,7 @@ async def update_commande_tableau_de_commande(conn, pid, channel, payload):
         data = json.loads(payload)
         id_de_commande = data.get("id")
         parties = id_de_commande.strip("/").split("/")
-        restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
+        restaurants_concernes = {int(p.split("-")[1]) for p in parties if p and p.split("-")[1].isdigit()}
         for rest_id in restaurants_concernes:
             nom_du_restaurant = active_nom_de_restaurant.get(rest_id, "")
             for ws in active_websockets.get(rest_id, []):
@@ -190,7 +190,7 @@ async def trouve_les_commandes(
     for index_de_la_commande, commande in enumerate(commandes_du_restaurant):
         liste_de_sous = commande.id.strip("/").split("/")
         for index_de_la_sous_commande, sous_commande in enumerate(liste_de_sous):
-            if sous_commande.strip()[-1] != str(rest_id):
+            if sous_commande.strip().split("-")[1] != str(rest_id):
                 continue
 
             # Récupération de la facture

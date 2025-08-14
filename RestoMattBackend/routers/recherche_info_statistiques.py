@@ -145,7 +145,7 @@ async def calculer_total_commandes(db: AsyncSession, identifiant_du_restaurant: 
 
     for commande in toutes_les_commandes:
         parties = commande.id.strip("/").split('/')
-        restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
+        restaurants_concernes = {int(p.split("-")[1]) for p in parties if p and p.split("-")[1].isdigit()}
         for rest_id in restaurants_concernes:
             if rest_id == identifiant_du_restaurant :
                 commandes_de_ce_restaurant.append(commande)
@@ -181,7 +181,7 @@ async def calculer_commandes_validees(db: AsyncSession , identifiant_du_restaura
 
     for commande in toutes_les_commandes:
         parties = commande.id.strip("/").split('/')
-        restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
+        restaurants_concernes = {int(p.split("-")[1]) for p in parties if p and p.split("-")[1].isdigit()}
         for rest_id in restaurants_concernes:
             if rest_id == identifiant_du_restaurant :
                 commandes_de_ce_restaurant.append(commande)
@@ -218,7 +218,7 @@ async def calculer_commandes_refusees(db: AsyncSession , identifiant_du_restaura
 
     for commande in toutes_les_commandes:
         parties = commande.id.strip("/").split('/')
-        restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
+        restaurants_concernes = {int(p.split("-")[1]) for p in parties if p and p.split("-")[1].isdigit()}
         for rest_id in restaurants_concernes:
             if rest_id == identifiant_du_restaurant :
                 commandes_de_ce_restaurant.append(commande)
@@ -320,7 +320,7 @@ async def verifie_la_notification(conn, pid, channel, payload):
         id_de_commande = data.get("id")
         # Extraction de l'ID restaurant
         parties = id_de_commande.split('/')
-        restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
+        restaurants_concernes = {int(p.split("-")[1]) for p in parties if p and p.split("-")[1].isdigit()}
         for rest_id in restaurants_concernes:
           
           for ws in active_websockets.get(rest_id, []):

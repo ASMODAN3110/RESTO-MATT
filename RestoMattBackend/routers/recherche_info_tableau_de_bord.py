@@ -121,7 +121,7 @@ async def emission_livraison(conn,pid,channel,payload):
         # Séparer par '/' (si c'est le séparateur entre acceptations)
       
         # Extraire les identifiants de restaurant
-        rest_id = id_de_la_redistribution[-1] 
+        rest_id = id_de_la_redistribution.split("-")[1]
         # ensuite vu que j ai extrait un caractère d une chaine je le convertis en entier
         rest_id = int(rest_id)
         
@@ -212,7 +212,7 @@ async def calculer_total_commandes_du_jour(db: AsyncSession, identifiant_du_rest
     commandes_du_jour = []
     for commande in toutes_les_commandes:
         try:
-            date_de_commande = datetime.strptime(commande.date.strip(), "%Y-%m-%d %H:%M").date()
+            date_de_commande = datetime.strptime(commande.date.strip(), "%Y-%m-%d %H:%M:%S").date()
             if date_de_commande == aujourdhui:
                 commandes_du_jour.append(commande)
         except Exception as e:
@@ -255,7 +255,7 @@ async def calculer_commandes_validees_du_jour(db: AsyncSession , identifiant_du_
     commandes_du_jour = []
     for commande in toutes_les_commandes:
         try:
-            date_de_commande = datetime.strptime(commande.date.strip(), "%Y-%m-%d %H:%M").date()
+            date_de_commande = datetime.strptime(commande.date.strip(), "%Y-%m-%d %H:%M:%S").date()
             if date_de_commande == aujourdhui:
                 commandes_du_jour.append(commande)
         except Exception as e:
@@ -295,7 +295,7 @@ async def calculer_commandes_refusees_du_jour(db: AsyncSession , identifiant_du_
     commandes_du_jour = []
     for commande in toutes_les_commandes:
         try:
-            date_de_commande = datetime.strptime(commande.date.strip(), "%Y-%m-%d %H:%M").date()
+            date_de_commande = datetime.strptime(commande.date.strip(), "%Y-%m-%d %H:%M:%S").date()
             if date_de_commande == aujourdhui:
                 commandes_du_jour.append(commande)
         except Exception as e:
@@ -349,8 +349,8 @@ async def calculer_livraisons_total_du_jour(db: AsyncSession , identifiant_du_re
 
         try :
 
-            derniere_lettre_id_redistribution = livraison.id_de_la_redistribution.strip()[-1]
-            if derniere_lettre_id_redistribution == str(identifiant_du_restaurant) : # si la redistribution appartient au restaurant alors je la garde
+            identifiant_dans_la_redistribution = livraison.id_de_la_redistribution.strip().split("-")[1]
+            if identifiant_dans_la_redistribution == str(identifiant_du_restaurant) : # si la redistribution appartient au restaurant alors je la garde
                 livraisons_du_restaurant.append(livraison) # j enregistre la livraison comme celle du restaurant
 
 
@@ -366,7 +366,7 @@ async def calculer_livraisons_total_du_jour(db: AsyncSession , identifiant_du_re
             select(commandes).where(commandes.id.contains(livraison.id_de_la_redistribution))
         )
         commande_lie_a_cette_livraison = result.scalars().first() # etant donnée qu une redistribution ne peut etre liée a une seule livraison
-        date_de_commande = datetime.strptime( commande_lie_a_cette_livraison.date.strip() , "%Y-%m-%d %H:%M").date()
+        date_de_commande = datetime.strptime( commande_lie_a_cette_livraison.date.strip() , "%Y-%m-%d %H:%M:%S").date()
 
         if  date_de_commande == aujourdhui :  # je vérfie que la date de commande correspond a celle d aujourd hui
 
@@ -398,8 +398,8 @@ async def calculer_livraisons_total_du_jour_livrer(db: AsyncSession , identifian
 
         try :
 
-            derniere_lettre_id_redistribution = livraison.id_de_la_redistribution.strip()[-1]
-            if derniere_lettre_id_redistribution == str(identifiant_du_restaurant) : # si la redistribution appartient au restaurant alors je la garde
+            identifiant_dans_la_redistribution = livraison.id_de_la_redistribution.strip().split("-")[1]
+            if identifiant_dans_la_redistribution == str(identifiant_du_restaurant) : # si la redistribution appartient au restaurant alors je la garde
                 livraisons_du_restaurant.append(livraison) # j enregistre la livraison comme celle du restaurant
 
 
@@ -417,7 +417,7 @@ async def calculer_livraisons_total_du_jour_livrer(db: AsyncSession , identifian
             select(commandes).where(commandes.id.contains(livraison.id_de_la_redistribution))
         )
         commande_lie_a_cette_livraison = result.scalars().first() # etant donnée qu une redistribution ne peut etre liée a une seule livraison
-        date_de_commande = datetime.strptime( commande_lie_a_cette_livraison.date.strip() , "%Y-%m-%d %H:%M").date()
+        date_de_commande = datetime.strptime( commande_lie_a_cette_livraison.date.strip() , "%Y-%m-%d %H:%M:%S").date()
 
         if  date_de_commande == aujourdhui :  # je vérfie que la date de commande correspond a celle d aujourd hui
 
@@ -455,8 +455,8 @@ async def calculer_livraisons_total_du_jour_en_cours_de_livraison(db: AsyncSessi
 
         try :
 
-            derniere_lettre_id_redistribution = livraison.id_de_la_redistribution.strip()[-1]
-            if derniere_lettre_id_redistribution == str(identifiant_du_restaurant) : # si la redistribution appartient au restaurant alors je la garde
+            identifiant_dans_la_redistribution = livraison.id_de_la_redistribution.strip().split("-")[1]
+            if identifiant_dans_la_redistribution == str(identifiant_du_restaurant) : # si la redistribution appartient au restaurant alors je la garde
                 livraisons_du_restaurant.append(livraison) # j enregistre la livraison comme celle du restaurant
 
 
@@ -474,7 +474,7 @@ async def calculer_livraisons_total_du_jour_en_cours_de_livraison(db: AsyncSessi
             select(commandes).where(commandes.id.contains(livraison.id_de_la_redistribution))
         )
         commande_lie_a_cette_livraison = result.scalars().first() # etant donnée qu une redistribution ne peut etre liée a une seule livraison
-        date_de_commande = datetime.strptime( commande_lie_a_cette_livraison.date.strip() , "%Y-%m-%d %H:%M").date()
+        date_de_commande = datetime.strptime( commande_lie_a_cette_livraison.date.strip() , "%Y-%m-%d %H:%M:%S").date()
 
         if  date_de_commande == aujourdhui :  # je vérfie que la date de commande correspond a celle d aujourd hui
 
@@ -530,7 +530,7 @@ async def verifie_la_notification(conn, pid, channel, payload):
         id_de_commande = data.get("id")
         # Extraction de l'ID restaurant
         parties = id_de_commande.split('/')
-        restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
+        restaurants_concernes = {int(p.split("-")[1]) for p in parties if p and p.split("-")[1].isdigit()}
         for rest_id in restaurants_concernes:
           
           for ws in active_websockets.get(rest_id, []):

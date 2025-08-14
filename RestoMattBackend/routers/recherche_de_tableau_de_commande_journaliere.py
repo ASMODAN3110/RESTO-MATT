@@ -132,7 +132,7 @@ async def update_commande_tableau_de_commande_journaliere(conn, pid, channel, pa
         data = json.loads(payload)
         id_de_commande = data.get("id")
         parties = id_de_commande.strip("/").split("/")
-        restaurants_concernes = {int(p[-1]) for p in parties if p and p[-1].isdigit()}
+        restaurants_concernes = {int(p.split("-")[1]) for p in parties if p and p.split("-")[1].isdigit()}
         for rest_id in restaurants_concernes:
             nom_du_restaurant = active_nom_de_restaurant.get(rest_id, "")
             for ws in active_websockets.get(rest_id, []):
@@ -160,13 +160,13 @@ async def trouve_les_commandes_journaliere(
     commandes_du_restaurant = []
     for commande in toutes_les_commandes:
         date_de_commande = datetime.strptime(
-            commande.date.strip(), "%Y-%m-%d %H:%M"
+            commande.date.strip(), "%Y-%m-%d %H:%M:%S"
         ).date()
         if date_de_commande == aujourdhui:
             try:
                 liste_de_sous_commande = commande.id.strip("/").split("/")
                 for sous_commande in liste_de_sous_commande:
-                    if sous_commande.strip()[-1] == str(rest_id):
+                    if sous_commande.strip().split("-")[1] == str(rest_id):
                         commandes_du_restaurant.append(commande)
                         break
             except:
@@ -178,7 +178,7 @@ async def trouve_les_commandes_journaliere(
     for index_de_la_commande, commande in enumerate(commandes_du_restaurant):
         liste_de_sous = commande.id.strip("/").split("/")
         for index_de_la_sous_commande, sous_commande in enumerate(liste_de_sous):
-            if sous_commande.strip()[-1] != str(rest_id):
+            if sous_commande.strip().split("-")[1] != str(rest_id):
                 continue
 
             # Récupération de la facture

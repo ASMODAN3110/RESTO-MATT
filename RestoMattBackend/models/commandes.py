@@ -19,3 +19,5 @@ class commandes (Base):
     acceptation = Column(String,index=True)
     annulation = Column(String,index=True)
     code_de_livraison = Column(Text,index=True)
+    destination = Column(String, index=True)
+    code_utilisateur = Column(String, index=True)

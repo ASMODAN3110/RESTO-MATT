@@ -15,4 +15,5 @@ class livraisons(Base):
     date_de_livraison = Column(String,index=True)
     date_de_recuperation_de_la_commande_au_restau = Column(String,index=True)
     id_de_la_redistribution = Column(String,index=True)
+    prix = Column(Integer,index=True)
    

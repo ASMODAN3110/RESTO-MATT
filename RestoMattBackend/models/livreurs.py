@@ -18,4 +18,6 @@ class livreurs(Base):
     quartier = Column(String,index=True)
     numero = Column(String,index=True)
     email = Column(String,index=True)
+    mot_de_passe = Column(String,index=True)
+
     
